@@ -280,6 +280,9 @@
       document.getElementById('btnExport').addEventListener('click', function () { self.exporter(); });
       document.getElementById('btnExport2').addEventListener('click', function () { self.exporter(); });
       document.getElementById('btnKopieren').addEventListener('click', function () { self.copier(); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-export-app]'), function (bouton) {
+        bouton.addEventListener('click', function () { self.exporterApp(bouton.getAttribute('data-export-app')); });
+      });
       document.getElementById('btnLoeschen').addEventListener('click', function () { self.supprimer(); });
     },
 
@@ -810,7 +813,7 @@
       document.getElementById('countMax').value = String(M.clamp(s.countMax, 1, maxi));
 
       [['shuffleOptions', s.shuffleOptions], ['allowHints', s.allowHints], ['speedBonus', s.speedBonus],
-       ['comboBonus', s.comboBonus], ['showExplanations', s.showExplanations],
+       ['comboBonus', s.comboBonus], ['showExplanations', s.showExplanations], ['pointsAtEnd', s.pointsAtEnd],
        ['ignoreAccents', s.ignoreAccents], ['allowStudentSettings', s.allowStudentSettings]
       ].forEach(function (paire) {
         document.getElementById(paire[0]).checked = !!paire[1];
@@ -871,6 +874,7 @@
       if (s.allowHints) extras.push('Tipps kosten ' + s.hintPenalty + ' Punkte');
       if (s.speedBonus) extras.push('Tempo-Bonus aktiv');
       if (s.comboBonus) extras.push('Serien-Bonus aktiv');
+      if (s.pointsAtEnd) extras.push('Punkte erst am Ende');
       if (s.allowStudentSettings) extras.push('die Klasse darf selbst wählen');
 
       return 'Gespielt werden ' + nombre + ' ' + ordre + '.' + choix +
@@ -1110,6 +1114,52 @@
       this.sauver();
       M.downloadJson(quiz, M.slugify(quiz.title) + '.json');
       M.toast('JSON-Datei gespeichert 💾', 'ok');
+    },
+
+    /* Fertige Schüler-App als EINE HTML-Datei: die gebündelte eleve.html
+       (assets/eleve-vorlage.js, erzeugt von tools/bundle.py) plus das Quiz.
+       mode: 'marathon' = Quiz mit Punktestand, 'escape' = Escape-Spiel. */
+    exporterApp: function (mode) {
+      var quiz = this.courant();
+      if (!quiz) return;
+      if (!quiz.questions.length) {
+        M.toast('Das Quiz braucht mindestens eine Frage.', 'erreur');
+        return;
+      }
+      var vorlage = global.MACARON_ELEVE_VORLAGE;
+      if (typeof vorlage !== 'string' || vorlage.indexOf('</head>') < 0) {
+        M.toast('Die Vorlage der Schüler-App fehlt (assets/eleve-vorlage.js).', 'erreur');
+        return;
+      }
+
+      var kopie = JSON.parse(JSON.stringify(quiz));
+      kopie.mode = mode === 'escape' ? 'escape' : 'marathon';
+      kopie.updatedAt = new Date().toISOString();
+
+      var hinweise = [];
+      if (kopie.mode === 'escape' && kopie.questions.every(function (q) { return !q.code; })) {
+        M.generateCodes(kopie);
+        hinweise.push('Es waren noch keine Code-Fragmente eingetragen – sie wurden für diese Datei automatisch verteilt. Tresorcode: ' + M.finalCode(kopie));
+      }
+      if (kopie.mode === 'marathon' && kopie.questions.some(function (q) { return q.manualSolve; })) {
+        hinweise.push('Stationen mit „Freigabe durch die Lehrkraft" werden im Quiz ganz normal mit ihrer Lösung abgefragt.');
+      }
+      var problemes = M.quizIssues(kopie);
+      if (problemes.length) {
+        hinweise.push(problemes.length + ' Stelle(n) sind noch unvollständig (siehe unten „Prüfung").');
+      }
+      if (hinweise.length && !confirm(hinweise.join('\n\n') + '\n\nSchüler-App trotzdem speichern?')) return;
+
+      /* "<" maskieren, damit kein Text im Quiz das Skript beenden kann. */
+      var daten = JSON.stringify(kopie).replace(/</g, '\\u003c')
+        .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      var html = vorlage.replace('</head>',
+        '  <script>window.MACARON_QUIZ_EINGEBETTET = ' + daten + ';</script>\n</head>');
+      var titre = kopie.title || 'Quiz de français';
+      html = html.replace(/<title>[^<]*<\/title>/, '<title>' + M.esc(titre) + '</title>');
+
+      M.downloadText(html, M.slugify(quiz.title) + (kopie.mode === 'escape' ? '-escape' : '-quiz') + '.html', 'text/html');
+      M.toast(kopie.mode === 'escape' ? 'Escape-Spiel gespeichert 🔐' : 'Quiz mit Punktestand gespeichert 🍬', 'ok');
     },
 
     copier: function () {

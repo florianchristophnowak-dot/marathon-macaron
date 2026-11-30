@@ -162,6 +162,7 @@
               </label>
               <label class="check"><input type="checkbox" id="speedBonus"><span>Tempo-Bonus (bis +50 Punkte)</span></label>
               <label class="check"><input type="checkbox" id="comboBonus"><span>Serien-Bonus (+40 ab 3 richtigen in Folge)</span></label>
+              <label class="check"><input type="checkbox" id="pointsAtEnd"><span>Punkte erst am Ende zeigen (klassisches Quiz)</span></label>
             </div>
           </div>
         </div>
@@ -242,7 +243,7 @@
         <div class="card">
           <h2>Quiz an die Klasse geben</h2>
           <ol class="etapes">
-            <li><span>Quiz hier fertigstellen und mit <strong>„Als JSON speichern"</strong> herunterladen.</span></li>
+            <li><span>Quiz hier fertigstellen und mit <strong>„Als JSON speichern"</strong> herunterladen – oder unten gleich eine fertige Schüler-App als HTML-Datei erzeugen.</span></li>
             <li><span>Die JSON-Datei verteilen – per Mail, Lernplattform, USB-Stick oder gemeinsamem Ordner.</span></li>
             <li><span>Die Klasse öffnet <code>eleve.html</code> (Schüler-App) im Browser.</span></li>
             <li><span>Dort die JSON-Datei laden – und los geht der Marathon.</span></li>
@@ -252,6 +253,26 @@
             <button type="button" class="btn btn--doux" id="btnKopieren">📋 JSON kopieren</button>
             <button type="button" class="btn btn--danger btn--mini" id="btnLoeschen">🗑 Dieses Quiz löschen</button>
           </div>
+        </div>
+
+        <div class="card card--ganache">
+          <h2>Schüler-App als eine HTML-Datei</h2>
+          <p class="muted small">Das Quiz steckt direkt in der Datei – kein Ordner, kein JSON-Laden. Die Klasse öffnet die Datei per Doppelklick und spielt sofort. Alle Aufgabentypen sind dabei.</p>
+          <div class="modes">
+            <button type="button" class="mode-card mode-card--btn" data-export-app="marathon">
+              <span>
+                <b>🍬 Als Quiz mit Punktestand</b>
+                Frage für Frage, sofortige Rückmeldung, am Ende ein Score zum Vergleichen.
+              </span>
+            </button>
+            <button type="button" class="mode-card mode-card--btn" data-export-app="escape">
+              <span>
+                <b>🔐 Als Escape-Spiel</b>
+                Stationen, Code-Fragmente, Countdown und Tresor – wie unter „Spielablauf" eingestellt.
+              </span>
+            </button>
+          </div>
+          <p class="tiny muted" style="margin-top:.6rem">Die Spielart hier gilt nur für die exportierte Datei – das Quiz im Editor bleibt, wie es ist.</p>
         </div>
 
         <div class="card">
@@ -278,6 +299,7 @@
   <script src="assets/player.js"></script>
   <script src="assets/escape.js"></script>
   <script src="assets/demo.js"></script>
+  <script src="assets/eleve-vorlage.js"></script>
   <script src="assets/lehrer.js"></script>
 </body>
 </html>

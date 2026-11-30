@@ -20,6 +20,12 @@ lädt sie in die Schüler-App. Mehr braucht es nicht.
 
 1. Ordner herunterladen (oder `git clone`).
 2. `index.html` im Browser öffnen.
+
+> **Nur eine Datei heruntergeladen und Edge zeigt bloß Text?** `lehrer.html` und
+> `eleve.html` im Hauptordner holen ihr Aussehen und ihre Funktionen aus dem Ordner
+> `assets/`. Ohne ihn bleibt nur ungestylter Text übrig. Wer **eine einzelne Datei**
+> möchte, nimmt die Versionen aus **`einzeldatei/`** – die laufen ganz allein.
+
 3. Im Atelier auf **„Beispiel laden"** klicken – oder in der Schüler-App auf
    **„Essayer le quiz de démonstration"**.
 
@@ -51,6 +57,10 @@ schnelle Übungsrunde.
 | Tempo-Bonus | bis +50, linear fallend über die ersten 12 Sekunden |
 | Serien-Bonus | +40 ab der dritten richtigen Antwort in Folge |
 | Tipp benutzt | −30 (im Atelier einstellbar) |
+
+Mit **„Punkte erst am Ende zeigen"** wird daraus ein klassisches Quiz: Während des
+Spiels sieht die Klasse keine Punkte, nur richtig/falsch und die Lösung – der Score
+erscheint erst im Ergebnis, zum Vergleichen untereinander.
 
 ### 🔐 Le Coffre à Macarons
 
@@ -136,15 +146,34 @@ Escape-Modus steht der Tresorcode zur Kontrolle im Kopf der Vorschau.
 2. Datei verteilen: Lernplattform, Mail, USB-Stick, gemeinsamer Ordner.
 3. Die Klasse öffnet `eleve.html` und lädt die Datei (Auswahl oder Drag & Drop).
 
-Die Schüler-App braucht dafür den Ordner `assets/`. Wer **eine einzige Datei**
-weitergeben möchte, baut sich Einzeldatei-Versionen:
+Die Schüler-App braucht dafür den Ordner `assets/` – oder man nimmt
+`einzeldatei/eleve.html`, die allein läuft.
+
+### Noch einfacher: fertige Schüler-App als HTML-Datei
+
+Im Reiter **„3 · Teilen"** erzeugt das Atelier eine **einzige HTML-Datei, in der das
+Quiz schon steckt**. Die Klasse öffnet sie per Doppelklick und spielt sofort – kein
+JSON laden, kein Ordner. Beim Export wählt man die Spielart:
+
+* **🍬 Als Quiz mit Punktestand** – Frage für Frage, am Ende ein Score
+* **🔐 Als Escape-Spiel** – Stationen, Code-Fragmente, Countdown und Tresor
+
+Alle sechs Aufgabentypen funktionieren in beiden Spielarten. Die Wahl gilt nur für die
+exportierte Datei, das Quiz im Editor bleibt unverändert. Fehlen beim Escape-Export
+noch Code-Fragmente, werden sie für die Datei automatisch verteilt (der Tresorcode
+wird angezeigt). Stationen mit „Freigabe durch die Lehrkraft" werden im Quiz ganz
+normal mit ihrer hinterlegten Lösung abgefragt.
+
+### Einzeldateien neu bauen
 
 ```bash
-python3 tools/bundle.py      # schreibt dist/index.html, dist/lehrer.html, dist/eleve.html
+python3 tools/bundle.py
 ```
 
-Diese Dateien enthalten CSS und JavaScript direkt im HTML und laufen allein.
-`dist/` wird nicht versioniert – das Skript erzeugt den Ordner bei Bedarf neu.
+schreibt `einzeldatei/index.html`, `einzeldatei/lehrer.html`, `einzeldatei/eleve.html`
+(CSS und JavaScript direkt im HTML) und `assets/eleve-vorlage.js`, die Vorlage für den
+HTML-Export. Nach jeder Änderung an `assets/` oder den HTML-Seiten neu ausführen –
+`node tools/test.js` meldet, wenn die Vorlage veraltet ist.
 
 ---
 
@@ -166,11 +195,13 @@ assets/
   lehrer.js           Editor
   eleve.js            Ablauf der Schüler-App
   demo.js             Beispiel-Quiz zum Ausprobieren
+  eleve-vorlage.js    gebündelte Schüler-App für den HTML-Export (erzeugt)
+einzeldatei/          index, lehrer, eleve als eigenständige Einzeldateien (erzeugt)
 exemples/
   marathon-macaron-demo.json   dasselbe Quiz als Beispiel-Datei
 tools/
   test.js             Selbsttest der Logik (node tools/test.js)
-  bundle.py           baut Einzeldatei-Versionen nach dist/
+  bundle.py           baut einzeldatei/ und assets/eleve-vorlage.js
 ```
 
 Kein Build-Schritt, keine Abhängigkeiten – die Apps laufen direkt per `file://`.
@@ -207,7 +238,7 @@ nicht die Fragen.
 ## Entwicklung
 
 ```bash
-node tools/test.js     # 111 Prüfungen: Auswahl, Reihenfolge, Antworten, Punkte, Codes, Farben, Import
+node tools/test.js     # 121 Prüfungen: Auswahl, Reihenfolge, Antworten, Punkte, Codes, Farben, Import, Vorlage
 ```
 
 Das Dateiformat ist bewusst schlicht und verträgt auch Quiz-Dateien der Vorgänger-App
@@ -225,6 +256,7 @@ beim Import mit sinnvollen Standardwerten ergänzt, kaputte Dateien höflich abg
     "count": 8,
     "countMin": 4, "countMax": 8,
     "pick": "random",           // bei "sequential": "start" | "random"
+    "pointsAtEnd": false,       // true = Punkte erst im Ergebnis
     "allowStudentSettings": false
   },
   "escape": {
