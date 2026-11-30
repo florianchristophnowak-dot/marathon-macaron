@@ -19,6 +19,17 @@
       M.parfum.init();
       this.brancher();
       this.nom = M.storage.get(CLE_NOM, '') || this.tirerNom();
+
+      /* Vom Atelier als eine HTML-Datei exportiert: Quiz steckt schon drin. */
+      var eingebettet = global.MACARON_QUIZ_EINGEBETTET
+        ? M.normalizeQuiz(global.MACARON_QUIZ_EINGEBETTET)
+        : null;
+      if (eingebettet) {
+        this.integre = true;
+        document.getElementById('btnAutreQuiz').classList.add('hidden');
+        this.chargerQuiz(eingebettet);
+        return;
+      }
       this.ecran('charger');
     },
 
@@ -133,7 +144,7 @@
       this.preparerReglages();
       this.afficherRecord();
       this.ecran('preparer');
-      M.toast(quiz.questions.length + (this.estEscape() ? ' salles chargées 🔐' : ' questions chargées 🍬'), 'ok');
+      if (!this.integre) M.toast(quiz.questions.length + (this.estEscape() ? ' salles chargées 🔐' : ' questions chargées 🍬'), 'ok');
     },
 
     estEscape: function () {
@@ -203,7 +214,8 @@
           ['🍬', 'Questions', this.texteNombre(s, total)],
           ['🔀', 'Ordre', s.order === 'random' ? 'au hasard' : 'dans l’ordre du quiz'],
           ['💡', 'Indices', s.allowHints ? 'disponibles (−' + s.hintPenalty + ' pts)' : 'désactivés'],
-          ['⏱', 'Bonus de rapidité', s.speedBonus ? 'activé' : 'désactivé']
+          ['⏱', 'Bonus de rapidité', s.speedBonus ? 'activé' : 'désactivé'],
+          ['🏆', 'Score', s.pointsAtEnd ? 'révélé à la fin du quiz' : 'visible pendant le quiz']
         ];
       }
 
@@ -310,7 +322,7 @@
         overrides: this.reglagesChoisis(),
         playerName: this.nom,
         replayLabel: this.estEscape() ? 'Recommencer' : 'Rejouer',
-        quitLabel: 'Changer de réglages',
+        quitLabel: this.integre ? 'Retour au départ' : 'Changer de réglages',
         onFinish: function (bilan) {
           document.getElementById('btnAbandonner').classList.add('hidden');
           self.enregistrerRecord(bilan);

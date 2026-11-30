@@ -1,0 +1,4311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathon Macaron – Quiz de français</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='23' rx='27' ry='16' fill='%23f6a0b4'/%3E%3Crect x='3' y='27' width='58' height='12' rx='6' fill='%23ffe7ee'/%3E%3Cellipse cx='32' cy='43' rx='27' ry='16' fill='%23de4f70'/%3E%3C/svg%3E">
+  <style>
+/* ==========================================================================
+   Marathon Macaron – gemeinsames Design-System
+   Ein Macaron besteht aus zwei Schalen (coques) und einer Fuellung (ganache).
+   Dieses Motiv zieht sich durch Farben, Karten, Buttons und Fortschritt.
+   ========================================================================== */
+
+/* ---------- 1. Farbtoken ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Grundflaechen */
+  --creme: #fdf4ec;
+  --creme-2: #f6e6d8;
+  --coque: #fffaf5;
+  --coque-2: #fff3e9;
+  --encre: #3d2a30;
+  --doux: #8a7079;
+  --bord: #efdcd1;
+  --ombre: 0 10px 30px rgba(94, 54, 66, 0.10);
+  --ombre-forte: 0 18px 44px rgba(94, 54, 66, 0.18);
+
+  /* Macaron-Sorten */
+  --framboise: #de4f70;
+  --framboise-clair: #f38aa2;
+  --framboise-voile: rgba(222, 79, 112, 0.12);
+  --pistache: #66b06f;
+  --pistache-voile: rgba(102, 176, 111, 0.14);
+  --lavande: #9b7fdb;
+  --lavande-voile: rgba(155, 127, 219, 0.14);
+  --citron: #e0a52c;
+  --citron-voile: rgba(224, 165, 44, 0.16);
+  --myrtille: #5f77dd;
+  --myrtille-voile: rgba(95, 119, 221, 0.14);
+  --chocolat: #7d5241;
+
+  /* Bedeutungen */
+  --juste: var(--pistache);
+  --faux: var(--framboise);
+  --champ-bg: #fffdfb;
+
+  /* Die Macaron-Sorten – das Easteregg tauscht genau diese Werte aus. */
+  --p-framboise: #de4f70;  --p-framboise-clair: #f6a0b4;  --p-framboise-ganache: #ffe7ee;
+  --p-pistache:  #6cb175;  --p-pistache-clair:  #a9d9ad;  --p-pistache-ganache:  #eefaea;
+  --p-lavande:   #9b7fdb;  --p-lavande-clair:   #c5b1f0;  --p-lavande-ganache:   #f1ecff;
+  --p-citron:    #e6b23c;  --p-citron-clair:    #f7d783;  --p-citron-ganache:    #fff5dc;
+  --p-myrtille:  #5f77dd;  --p-myrtille-clair:  #a3b2f2;  --p-myrtille-ganache:  #e9edff;
+  --p-chocolat:  #8a5a45;  --p-chocolat-clair:  #bd8b72;  --p-chocolat-ganache:  #f6e6da;
+  --p-vanille:   #d9c39a;  --p-vanille-clair:   #f0e3c6;  --p-vanille-ganache:   #fffaf0;
+
+  --rayon: 20px;
+  --rayon-s: 12px;
+  --police: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Dunkles Schema: Schokoladen-Atelier */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --creme: #1d1418;
+    --creme-2: #241a1f;
+    --coque: #2a1e23;
+    --coque-2: #33242a;
+    --encre: #f6e8e2;
+    --doux: #b59ca5;
+    --bord: #453137;
+    --ombre: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --ombre-forte: 0 18px 44px rgba(0, 0, 0, 0.6);
+    --framboise: #f2718e;
+    --framboise-clair: #f9a3b7;
+    --framboise-voile: rgba(242, 113, 142, 0.18);
+    --pistache: #86cb8e;
+    --pistache-voile: rgba(134, 203, 142, 0.18);
+    --lavande: #b79ff0;
+    --lavande-voile: rgba(183, 159, 240, 0.18);
+    --citron: #f0c057;
+    --citron-voile: rgba(240, 192, 87, 0.2);
+    --myrtille: #8b9df0;
+    --myrtille-voile: rgba(139, 157, 240, 0.18);
+    --champ-bg: #221a1e;
+  }
+}
+:root[data-theme="dark"] {
+  --creme: #1d1418;
+  --creme-2: #241a1f;
+  --coque: #2a1e23;
+  --coque-2: #33242a;
+  --encre: #f6e8e2;
+  --doux: #b59ca5;
+  --bord: #453137;
+  --ombre: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ombre-forte: 0 18px 44px rgba(0, 0, 0, 0.6);
+  --framboise: #f2718e;
+  --framboise-clair: #f9a3b7;
+  --framboise-voile: rgba(242, 113, 142, 0.18);
+  --pistache: #86cb8e;
+  --pistache-voile: rgba(134, 203, 142, 0.18);
+  --lavande: #b79ff0;
+  --lavande-voile: rgba(183, 159, 240, 0.18);
+  --citron: #f0c057;
+  --citron-voile: rgba(240, 192, 87, 0.2);
+  --myrtille: #8b9df0;
+  --myrtille-voile: rgba(139, 157, 240, 0.18);
+  --champ-bg: #221a1e;
+}
+
+/* ---------- 2. Basis ---------- */
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  color: var(--encre);
+  background:
+    radial-gradient(circle at 12% -4%, var(--framboise-voile), transparent 42%),
+    radial-gradient(circle at 92% 2%, var(--lavande-voile), transparent 38%),
+    radial-gradient(circle at 78% 98%, var(--pistache-voile), transparent 40%),
+    var(--creme);
+  background-attachment: fixed;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 0.7rem; }
+a { color: var(--framboise); }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+.page--etroite { max-width: 720px; }
+
+.muted { color: var(--doux); }
+.small { font-size: 0.85rem; }
+.tiny { font-size: 0.76rem; }
+.center { text-align: center; }
+.hidden { display: none !important; }
+.stack > * + * { margin-top: 0.75rem; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row--end { justify-content: flex-end; }
+.row--between { justify-content: space-between; }
+.row--center { justify-content: center; }
+.spacer { flex: 1 1 auto; }
+
+/* ---------- 3. Das Macaron ---------- */
+.macaron {
+  --taille: 34px;
+  --m-base: var(--framboise);
+  --m-clair: var(--framboise-clair);
+  --m-ganache: #ffe9f0;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--taille);
+  height: calc(var(--taille) * 0.78);
+  /* Platz fuer die seitlich ueberstehende Fuellung */
+  margin-inline: calc(var(--taille) * 0.09);
+  vertical-align: middle;
+}
+.macaron i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: block;
+}
+.macaron .coque-haut {
+  top: 0;
+  height: 42%;
+  border-radius: 50% 50% 18% 18% / 90% 90% 20% 20%;
+  background: linear-gradient(165deg, var(--m-clair), var(--m-base));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.macaron .ganache {
+  top: 38%;
+  height: 26%;
+  left: -8%;
+  right: -8%;
+  border-radius: 999px;
+  background: var(--m-ganache);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.macaron .coque-bas {
+  bottom: 0;
+  height: 42%;
+  border-radius: 18% 18% 50% 50% / 20% 20% 90% 90%;
+  background: linear-gradient(15deg, var(--m-base), var(--m-clair));
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.macaron[data-flavor="framboise"] { --m-base: var(--p-framboise); --m-clair: var(--p-framboise-clair); --m-ganache: var(--p-framboise-ganache); }
+.macaron[data-flavor="pistache"]  { --m-base: var(--p-pistache);  --m-clair: var(--p-pistache-clair);  --m-ganache: var(--p-pistache-ganache); }
+.macaron[data-flavor="lavande"]   { --m-base: var(--p-lavande);   --m-clair: var(--p-lavande-clair);   --m-ganache: var(--p-lavande-ganache); }
+.macaron[data-flavor="citron"]    { --m-base: var(--p-citron);    --m-clair: var(--p-citron-clair);    --m-ganache: var(--p-citron-ganache); }
+.macaron[data-flavor="myrtille"]  { --m-base: var(--p-myrtille);  --m-clair: var(--p-myrtille-clair);  --m-ganache: var(--p-myrtille-ganache); }
+.macaron[data-flavor="chocolat"]  { --m-base: var(--p-chocolat);  --m-clair: var(--p-chocolat-clair);  --m-ganache: var(--p-chocolat-ganache); }
+.macaron[data-flavor="vanille"]   { --m-base: var(--p-vanille);   --m-clair: var(--p-vanille-clair);   --m-ganache: var(--p-vanille-ganache); }
+
+.macaron--xs { --taille: 18px; }
+.macaron--s { --taille: 26px; }
+.macaron--l { --taille: 54px; }
+.macaron--xl { --taille: 84px; }
+
+/* Zustaende im Fortschrittsbalken */
+.macaron--todo { filter: saturate(0.12) opacity(0.5); }
+.macaron--rate { filter: saturate(0.3) opacity(0.85); }
+.macaron--rate::after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  top: 4%;
+  width: 8%;
+  height: 92%;
+  background: rgba(0, 0, 0, 0.28);
+  transform: rotate(12deg);
+  border-radius: 2px;
+}
+.macaron--actif { animation: macaron-pouls 1.5s ease-in-out infinite; }
+@keyframes macaron-pouls {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.06); }
+}
+
+/* ---------- 4. Karten ---------- */
+.card {
+  position: relative;
+  background: var(--coque);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 20px;
+  box-shadow: var(--ombre);
+}
+.card + .card { margin-top: 16px; }
+/* In Rastern sorgt die Rasterlücke für den Abstand – sonst rutscht die
+   zweite Karte nach unten und wird dadurch niedriger als die erste. */
+.grid-2 .card + .card,
+.portes .card + .card { margin-top: 0; }
+.card--ganache { padding-top: 26px; overflow: hidden; }
+/* Die "Fuellung": ein farbiger Streifen am oberen Kartenrand */
+.card--ganache::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 7px;
+  background: linear-gradient(90deg, var(--framboise), var(--citron), var(--pistache), var(--myrtille), var(--lavande));
+  opacity: 0.9;
+}
+.card__title { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--framboise-clair), var(--framboise));
+  box-shadow: 0 6px 16px var(--framboise-voile);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: var(--ombre); }
+.btn:active { transform: translateY(0); filter: brightness(0.97); }
+.btn:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
+
+.btn--doux {
+  background: var(--coque-2);
+  color: var(--encre);
+  border-color: var(--bord);
+  box-shadow: none;
+}
+.btn--doux:hover { background: var(--creme-2); }
+.btn--pistache { background: linear-gradient(135deg, #9ad3a0, var(--pistache)); box-shadow: 0 6px 16px var(--pistache-voile); }
+.btn--lavande { background: linear-gradient(135deg, #c2adf2, var(--lavande)); box-shadow: 0 6px 16px var(--lavande-voile); }
+.btn--danger { background: none; color: var(--framboise); border-color: var(--bord); box-shadow: none; }
+.btn--danger:hover { background: var(--framboise-voile); }
+.btn--mini { padding: 0.28rem 0.7rem; font-size: 0.8rem; }
+.btn--bloc { width: 100%; }
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--bord);
+  background: var(--coque-2);
+  color: var(--doux);
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+  flex: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.icon-btn:hover { background: var(--creme-2); color: var(--encre); }
+.icon-btn:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; }
+
+/* ---------- 6. Formularfelder ---------- */
+label { display: block; font-size: 0.88rem; font-weight: 650; margin-bottom: 0.3rem; }
+.field { margin-bottom: 0.9rem; }
+.field > .hint { display: block; margin-top: 0.25rem; font-size: 0.78rem; color: var(--doux); }
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--rayon-s);
+  border: 1.5px solid var(--bord);
+  background: var(--champ-bg);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.95rem;
+}
+textarea { min-height: 72px; resize: vertical; }
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--framboise);
+  box-shadow: 0 0 0 3px var(--framboise-voile);
+}
+input[type="file"] {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--doux);
+}
+input[type="range"] { width: 100%; accent-color: var(--framboise); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--framboise); width: 1.05rem; height: 1.05rem; }
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin: 0 0 0.55rem;
+  cursor: pointer;
+}
+.check input { margin-top: 0.2rem; flex: none; }
+
+/* Schmales Zahlenfeld, das mitten im Fliesstext steht */
+input.nombre-mini {
+  display: inline-block;
+  width: 5rem;
+  padding: 0.3rem 0.45rem;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; }
+
+/* ---------- 7. Pastilles / Badges ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  background: var(--coque-2);
+  border: 1px solid var(--bord);
+  color: var(--doux);
+  white-space: nowrap;
+}
+.pill--framboise { background: var(--framboise-voile); color: var(--framboise); border-color: transparent; }
+.pill--pistache { background: var(--pistache-voile); color: var(--pistache); border-color: transparent; }
+.pill--lavande { background: var(--lavande-voile); color: var(--lavande); border-color: transparent; }
+.pill--citron { background: var(--citron-voile); color: var(--citron); border-color: transparent; }
+.pill--myrtille { background: var(--myrtille-voile); color: var(--myrtille); border-color: transparent; }
+
+/* ---------- 8. Fortschritt: eine Reihe Macarons ---------- */
+.macaron-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px 0 8px;
+}
+
+/* ---------- 9. Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 25, 32, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.modal {
+  background: var(--coque);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-forte);
+  width: min(720px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: auto;
+  padding: 22px;
+}
+.modal--large { width: min(920px, 100%); }
+
+/* ---------- 10. Toast ---------- */
+.toast-zone {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 80;
+  pointer-events: none;
+  width: min(420px, calc(100vw - 32px));
+}
+.toast {
+  background: var(--encre);
+  color: var(--creme);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--ombre-forte);
+  text-align: center;
+  animation: toast-in 0.25s ease;
+}
+.toast--erreur { background: var(--framboise); color: #fff; }
+.toast--ok { background: var(--pistache); color: #12250f; }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 11. Kopfzeile ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brand h1 { margin: 0; }
+.brand p { margin: 0; }
+
+.theme-toggle {
+  appearance: none;
+  border: 1px solid var(--bord);
+  background: var(--coque);
+  color: var(--encre);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.theme-toggle:hover { background: var(--coque-2); }
+
+/* Bewusst klein und zurückhaltend – gehört in die Fußzeile. */
+.theme-btn {
+  appearance: none;
+  border: 1px solid var(--bord);
+  background: var(--coque);
+  color: var(--encre);
+  border-radius: 999px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.65;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.theme-btn:hover { opacity: 1; background: var(--coque-2); }
+.theme-btn:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; opacity: 1; }
+
+.app-footer {
+  text-align: center;
+  color: var(--doux);
+  font-size: 0.8rem;
+  padding: 26px 16px 8px;
+}
+
+/* ---------- 12. Bewegung sparsam ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- 13. Touch-Geräte: groessere Tippflaechen ----------
+   Getestet auf Handy- und Tablet-Breiten; am Schreibtisch bleibt es kompakt. */
+/* Finger ODER schmales Fenster – nicht jedes Gerät meldet „coarse" zuverlässig. */
+@media (pointer: coarse), (max-width: 860px) {
+  .btn--mini { padding: .5rem 1rem; font-size: .88rem; }
+  .icon-btn { width: 42px; height: 42px; font-size: 1.05rem; }
+  .theme-btn { width: 38px; height: 38px; }
+  input[type="checkbox"], input[type="radio"] { width: 1.35rem; height: 1.35rem; }
+  /* Die ganze Zeile ist die Tippfläche – sie soll bequem zu treffen sein. */
+  .check { padding: .45rem 0; gap: .7rem; min-height: 44px; }
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select { padding: .65rem .7rem; }
+  input.nombre-mini { width: 4.5rem; padding: .4rem .35rem; }
+  .pill { padding: .22rem .7rem; }
+}
+
+  </style>
+  <style>
+/* ==========================================================================
+   Spiel-Oberflaeche (Schueler-App und Vorschau im Lehrer-Editor)
+   ========================================================================== */
+
+.player { max-width: 720px; margin: 0 auto; }
+
+.player__head { margin-bottom: 14px; }
+.player__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--doux);
+}
+.player__score { font-weight: 800; color: var(--framboise); font-variant-numeric: tabular-nums; }
+
+.chrono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.chrono__jauge {
+  width: 64px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--coque-2);
+  border: 1px solid var(--bord);
+  overflow: hidden;
+}
+.chrono__jauge i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--citron), var(--framboise));
+  transition: width 0.2s linear;
+}
+
+.question-card { overflow: hidden; }
+.question-prompt {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  font-weight: 650;
+  margin: 0.3rem 0 1rem;
+  white-space: pre-wrap;
+}
+
+.options { display: grid; gap: 8px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--bord);
+  background: var(--coque-2);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.option:hover:not([disabled]) { border-color: var(--framboise); transform: translateX(2px); }
+.option:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; }
+.option[disabled] { cursor: default; }
+.option__key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--coque);
+  border: 1.5px solid var(--bord);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--doux);
+}
+.option__text { flex: 1 1 auto; }
+.option--juste { border-color: var(--pistache); background: var(--pistache-voile); }
+.option--juste .option__key { border-color: var(--pistache); color: var(--pistache); }
+.option--rate { border-color: var(--framboise); background: var(--framboise-voile); }
+.option--rate .option__key { border-color: var(--framboise); color: var(--framboise); }
+.option--pale { opacity: 0.55; }
+
+.vf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vf-row .option { justify-content: center; font-size: 1.05rem; font-weight: 700; }
+
+.gap-phrase {
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 2.4;
+  margin-bottom: 0.8rem;
+  white-space: pre-wrap;
+}
+.gap-input {
+  display: inline-block;
+  width: auto;
+  min-width: 7ch;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  border: 1.5px dashed var(--framboise);
+  background: var(--champ-bg);
+  font: inherit;
+  font-size: 0.95em;
+  text-align: center;
+}
+.gap-input--juste { border-style: solid; border-color: var(--pistache); background: var(--pistache-voile); }
+.gap-input--rate { border-style: solid; border-color: var(--framboise); background: var(--framboise-voile); }
+
+.text-answer { display: flex; gap: 8px; flex-wrap: wrap; }
+.text-answer input { flex: 1 1 220px; }
+
+.hint-box {
+  margin-top: 0.8rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: var(--citron-voile);
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--bord);
+  background: var(--coque-2);
+}
+.feedback--juste { border-color: var(--pistache); background: var(--pistache-voile); }
+.feedback--rate { border-color: var(--framboise); background: var(--framboise-voile); }
+.feedback__title { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; margin-bottom: 0.3rem; }
+.feedback__line { margin: 0.15rem 0; font-size: 0.92rem; }
+.feedback__points {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--coque);
+  border: 1px solid var(--bord);
+  font-weight: 800;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reaktionen */
+.fx-juste { animation: pouls-juste 560ms ease-out; }
+@keyframes pouls-juste {
+  0% { box-shadow: var(--ombre); }
+  35% { box-shadow: 0 0 0 10px var(--pistache-voile); }
+  100% { box-shadow: var(--ombre); }
+}
+.fx-rate { animation: secousse 380ms ease-in-out; }
+@keyframes secousse {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: var(--rayon); }
+.confetti span {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 8px;
+  border-radius: 999px 999px 40% 40%;
+  animation: tombe 1000ms ease-in forwards;
+}
+@keyframes tombe {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(460px) rotate(300deg); opacity: 0; }
+}
+
+/* Ergebnis */
+.result-score {
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  font-weight: 850;
+  line-height: 1;
+  color: var(--framboise);
+  font-variant-numeric: tabular-nums;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 1rem 0;
+}
+.stat {
+  background: var(--coque-2);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 0.7rem;
+  text-align: center;
+}
+.stat b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.76rem; color: var(--doux); }
+
+.boite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--coque-2);
+  border: 2px dashed var(--bord);
+  margin-bottom: 1rem;
+}
+
+.recap { display: grid; gap: 8px; }
+.recap__item {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid var(--bord);
+  background: var(--coque-2);
+  font-size: 0.9rem;
+}
+.recap__mark { flex: none; font-weight: 800; }
+.recap__item--juste { border-left: 4px solid var(--pistache); }
+.recap__item--rate { border-left: 4px solid var(--framboise); }
+.recap__q { font-weight: 650; margin-bottom: 0.15rem; }
+
+@media (max-width: 480px) {
+  .vf-row { grid-template-columns: 1fr; }
+  .player__meta { font-size: 0.8rem; }
+}
+
+/* ---------- Zuordnung (associations) ---------- */
+.consigne { font-size: .85rem; color: var(--doux); margin: 0 0 .6rem; }
+
+.appariement {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.appariement__col { display: grid; gap: 8px; align-content: start; }
+
+.lien {
+  --teinte: var(--bord);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  text-align: left;
+  padding: .6rem .7rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--bord);
+  background: var(--coque-2);
+  color: var(--encre);
+  font: inherit;
+  font-size: .92rem;
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease, transform .1s ease;
+}
+.lien:hover:not([disabled]) { border-color: var(--framboise); }
+.lien:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; }
+.lien[disabled] { cursor: default; }
+.lien__puce {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--bord);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .78rem;
+  font-weight: 800;
+  color: #fff;
+}
+.lien__texte { flex: 1 1 auto; min-width: 0; }
+.lien--actif {
+  border-color: var(--framboise);
+  background: var(--framboise-voile);
+  transform: translateX(2px);
+}
+.lien--lie { border-color: var(--teinte); }
+.lien--lie .lien__puce { background: var(--teinte); border-style: solid; border-color: var(--teinte); }
+.lien--juste { border-color: var(--pistache); background: var(--pistache-voile); }
+.lien--rate { border-color: var(--framboise); background: var(--framboise-voile); }
+.lien__solution {
+  flex-basis: 100%;
+  font-size: .8rem;
+  color: var(--doux);
+  margin-top: .2rem;
+}
+
+/* ---------- Reihenfolge (remettre dans l'ordre) ---------- */
+.classement { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: rang; }
+.classement__item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .7rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--bord);
+  background: var(--coque-2);
+  font-size: .95rem;
+}
+.classement__item:not(.fige) { cursor: grab; }
+.classement__item.glisse { opacity: .45; }
+.classement__item--juste { border-color: var(--pistache); background: var(--pistache-voile); }
+.classement__item--rate { border-color: var(--framboise); background: var(--framboise-voile); }
+.classement__rang {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--framboise);
+  color: #fff;
+  font-weight: 800;
+  font-size: .8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.classement__texte { flex: 1 1 auto; min-width: 0; }
+.classement__fleches { display: flex; gap: 6px; flex: none; }
+.classement__fleches .icon-btn {
+  width: 34px;
+  height: 34px;
+  background: var(--coque);
+  border-color: var(--framboise);
+  color: var(--framboise);
+  font-size: 1rem;
+}
+.classement__fleches .icon-btn:hover { background: var(--framboise-voile); }
+
+@media (max-width: 520px) {
+  .appariement { gap: 7px; }
+  .lien { padding: .55rem .5rem; font-size: .85rem; gap: .4rem; }
+  .lien__puce { width: 21px; height: 21px; font-size: .72rem; }
+  /* Viele kurze Fragen ergeben sonst drei Reihen Macarons über der Frage. */
+  .macaron-bar .macaron { --taille: 20px; }
+}
+
+/* Finger ODER schmales Fenster: alles Bedienbare bekommt mehr Fläche. */
+@media (pointer: coarse), (max-width: 860px) {
+  .option { padding: .8rem .9rem; }
+  .lien { padding: .75rem .7rem; }
+  .classement__item { padding: .7rem; }
+  .classement__fleches .icon-btn { width: 42px; height: 42px; font-size: 1.1rem; }
+  .gap-input { padding: .35rem .5rem; }
+}
+
+  </style>
+  <style>
+/* ==========================================================================
+   Le Coffre à Macarons – Escape-Modus
+   Stationen ("salles"), Code-Fragmente, Countdown und der Tresor.
+   ========================================================================== */
+
+.coffre { max-width: 760px; margin: 0 auto; }
+
+.coffre__barre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: .6rem .8rem;
+  border-radius: 999px;
+  background: var(--coque);
+  border: 1px solid var(--bord);
+  box-shadow: var(--ombre);
+  margin-bottom: 14px;
+}
+
+.chrono-grand {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: 1.25rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  color: var(--encre);
+}
+.chrono-grand--presse { color: var(--framboise); animation: battement 1s ease-in-out infinite; }
+@keyframes battement {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Die gesammelten Code-Teile */
+.code-bande {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: .7rem;
+  border-radius: 16px;
+  background: var(--coque-2);
+  border: 2px dashed var(--bord);
+  margin-bottom: 14px;
+}
+.code-case {
+  min-width: 42px;
+  padding: .35rem .6rem;
+  border-radius: 10px;
+  background: var(--coque);
+  border: 1.5px solid var(--bord);
+  text-align: center;
+  font-weight: 800;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  color: var(--doux);
+}
+.code-case--trouve {
+  border-color: var(--pistache);
+  background: var(--pistache-voile);
+  color: var(--encre);
+  animation: revele .45s ease-out;
+}
+@keyframes revele {
+  0% { transform: rotateX(90deg) scale(.8); opacity: 0; }
+  100% { transform: rotateX(0) scale(1); opacity: 1; }
+}
+
+/* Die Stationen */
+.salles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.salle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  text-align: left;
+  padding: .8rem .85rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--bord);
+  background: var(--coque);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.salle:hover:not([disabled]) { transform: translateY(-2px); border-color: var(--framboise); }
+.salle:focus-visible { outline: 3px solid var(--lavande); outline-offset: 2px; }
+.salle[disabled] { cursor: not-allowed; opacity: .6; box-shadow: none; }
+.salle__tete { display: flex; align-items: center; gap: .5rem; width: 100%; }
+.salle__num {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 999px;
+  background: var(--coque-2);
+  border: 1.5px solid var(--bord);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 800; color: var(--doux);
+}
+.salle__titre { font-weight: 650; font-size: .93rem; }
+.salle__type { font-size: .76rem; color: var(--doux); }
+.salle--ouverte { border-color: var(--framboise); }
+.salle--ouverte .salle__num { background: var(--framboise); color: #fff; border-color: var(--framboise); }
+.salle--resolue { border-color: var(--pistache); background: var(--pistache-voile); }
+.salle--resolue .salle__num { background: var(--pistache); color: #12250f; border-color: var(--pistache); }
+.salle__gain {
+  align-self: stretch;
+  margin-top: .2rem;
+  padding: .25rem .5rem;
+  border-radius: 8px;
+  background: var(--coque);
+  border: 1px solid var(--pistache);
+  font-weight: 800;
+  font-size: .85rem;
+  text-align: center;
+  letter-spacing: .05em;
+}
+
+/* Der Tresor */
+.tresor { text-align: center; }
+.tresor__porte {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: .4rem;
+}
+.code-entree {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: .7rem;
+}
+.code-entree input {
+  max-width: 260px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tresor--refus { animation: secousse 380ms ease-in-out; }
+
+.gain {
+  border-radius: 18px;
+  border: 2px solid var(--citron);
+  background: var(--citron-voile);
+  padding: 1.1rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+.gain img { max-width: 100%; border-radius: 12px; }
+.gain__phrase {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.station__gain {
+  margin-top: .8rem;
+  padding: .8rem;
+  border-radius: 16px;
+  background: var(--pistache-voile);
+  border: 1.5px solid var(--pistache);
+  text-align: center;
+}
+.station__gain b {
+  display: block;
+  font-size: 1.6rem;
+  letter-spacing: .12em;
+  margin-top: .2rem;
+}
+
+.prof-panneau {
+  margin-top: .8rem;
+  padding: .8rem;
+  border-radius: 16px;
+  background: var(--lavande-voile);
+  border: 1.5px solid transparent;
+}
+
+@media (max-width: 480px) {
+  .salles { grid-template-columns: 1fr; }
+  .coffre__barre { justify-content: center; }
+}
+
+  </style>
+  <style>
+    .dropzone {
+      border: 2px dashed var(--bord);
+      border-radius: var(--rayon);
+      padding: 22px;
+      text-align: center;
+      background: var(--coque-2);
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .dropzone.survol { border-color: var(--framboise); background: var(--framboise-voile); }
+    .dropzone input[type="file"] { margin: 10px auto 0; max-width: 320px; }
+    .resume { display: grid; gap: 6px; margin: 0 0 1rem; padding: 0; list-style: none; }
+    .resume li { display: flex; gap: .5rem; align-items: baseline; font-size: .92rem; }
+    .resume b { font-weight: 700; }
+    .intro-histoire {
+      padding: .8rem 1rem;
+      border-radius: 16px;
+      background: var(--lavande-voile);
+      font-size: .95rem;
+      white-space: pre-wrap;
+    }
+    .nom-actuel { font-size: 1.5rem; font-weight: 800; color: var(--framboise); }
+    .reglages { border-top: 1px solid var(--bord); margin-top: 1rem; padding-top: 1rem; }
+    .reglages fieldset { border: none; padding: 0; margin: 0 0 .8rem; }
+    .reglages legend { font-weight: 700; font-size: .88rem; padding: 0; margin-bottom: .35rem; }
+  </style>
+</head>
+<body>
+  <div class="page page--etroite">
+    <div class="topbar">
+      <div class="brand">
+        <span class="macaron macaron--l" data-flavor="framboise" aria-hidden="true">
+          <i class="coque-haut"></i><i class="ganache"></i><i class="coque-bas"></i>
+        </span>
+        <div>
+          <h1>Marathon Macaron</h1>
+          <p class="muted small" id="sousTitre">Quiz de français – à toi de jouer !</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Charger -->
+    <section class="card card--ganache" data-ecran="charger">
+      <h2>1. Charge ton quiz</h2>
+      <p class="muted">Choisis le fichier <strong>.json</strong> que ton professeur ou ta professeure t'a donné.</p>
+      <div class="dropzone" id="zoneDepot">
+        <div style="font-size:2rem" aria-hidden="true">🍬</div>
+        <p class="small muted" style="margin:.2rem 0 0">Glisse le fichier ici ou choisis-le&nbsp;:</p>
+        <input type="file" id="fichierQuiz" accept=".json,application/json" aria-label="Fichier du quiz">
+      </div>
+      <div class="row row--center" style="margin-top:1rem">
+        <button type="button" class="btn btn--doux" id="btnDemo">🍪 Essayer le quiz de démonstration</button>
+      </div>
+    </section>
+
+    <!-- 2. Préparation -->
+    <section class="card card--ganache hidden" data-ecran="preparer">
+      <h2 id="titreQuiz">Quiz</h2>
+      <p class="muted" id="sousTitreQuiz"></p>
+
+      <p class="intro-histoire hidden" id="introQuiz"></p>
+
+      <ul class="resume" id="resumeQuiz"></ul>
+
+      <div class="card" style="box-shadow:none">
+        <h3>Ton nom de course</h3>
+        <p class="muted small">Un prénom est tiré au sort. Tu peux le changer ou écrire le tien.</p>
+        <p class="nom-actuel" id="nomActuel">Camille</p>
+        <div class="row">
+          <input type="text" id="champNom" maxlength="28" aria-label="Ton nom" placeholder="Ton nom">
+          <button type="button" class="btn btn--doux" id="btnTirerNom">🎲 Tirer un autre nom</button>
+        </div>
+        <p class="small muted hidden" id="meilleurScore"></p>
+      </div>
+
+      <div class="reglages hidden" id="reglagesEleve">
+        <h3>Tes réglages</h3>
+        <p class="muted small">Ton professeur t'autorise à choisir toi-même.</p>
+
+        <fieldset>
+          <legend id="legendeOrdre">Ordre des questions</legend>
+          <label class="check"><input type="radio" name="ordre" value="sequential"><span>Dans l'ordre du quiz</span></label>
+          <label class="check"><input type="radio" name="ordre" value="random"><span>Au hasard 🎲</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend id="legendeNombre">Nombre de questions</legend>
+          <label class="check"><input type="radio" name="nombre" value="all"><span>Toutes les questions (<span id="totalQuestions">0</span>)</span></label>
+          <label class="check">
+            <input type="radio" name="nombre" value="fixed">
+            <span>Exactement
+              <input type="number" class="nombre-mini" id="nombreExact" min="1" value="10" aria-label="Nombre exact de questions">
+              questions</span>
+          </label>
+          <label class="check">
+            <input type="radio" name="nombre" value="range">
+            <span>Au hasard entre
+              <input type="number" class="nombre-mini" id="nombreMin" min="1" value="5" aria-label="Minimum">
+              et
+              <input type="number" class="nombre-mini" id="nombreMax" min="1" value="10" aria-label="Maximum">
+              questions</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="row row--center" style="margin-top:1rem">
+        <button type="button" class="btn" id="btnCommencer">🏁 Commencer le marathon</button>
+        <button type="button" class="btn btn--doux" id="btnAutreQuiz">Changer de quiz</button>
+      </div>
+    </section>
+
+    <!-- 3. Jeu -->
+    <section class="hidden" data-ecran="jeu">
+      <div id="zoneJeu"></div>
+      <div class="row row--center" style="margin-top:1rem">
+        <button type="button" class="btn btn--doux btn--mini" id="btnAbandonner">Quitter le quiz</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Marathon Macaron · quiz de français hors ligne 🇫🇷
+      <button type="button" class="theme-btn" id="btnTheme"></button>
+    </footer>
+  </div>
+
+  <script>
+/* ==========================================================================
+   Marathon Macaron – gemeinsamer Kern
+   Datenmodell, Auswahl-Logik (Reihenfolge & Anzahl), Antwortpruefung, Punkte.
+   Laeuft ohne Build-Schritt direkt per file:// im Browser.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var M = {};
+
+  M.FORMAT = 'marathon-macaron-quiz';
+  M.VERSION = 1;
+  M.MAX_QUESTIONS = 60;
+  M.FLAVORS = ['framboise', 'pistache', 'lavande', 'citron', 'myrtille', 'chocolat'];
+
+  /* Typisch franzoesische "Disziplinen" – geben jeder Frage etwas Farbe. */
+  M.DISCIPLINES = [
+    'Marathon de macarons',
+    'Course de baguette',
+    'Slalom de croissant',
+    'Relais de la Tour Eiffel',
+    'Sprint de camembert',
+    'Duel de béret',
+    'Danse du cancan',
+    'Rallye du fromage',
+    'Défi du café au lait',
+    'Course de crêpes',
+    'Concours de chocolat chaud',
+    'Course des escargots',
+    'Triathlon de la pâtisserie',
+    'Tournoi de la madeleine',
+    'Grand Prix du macaron pistache'
+  ];
+
+  M.PRENOMS = [
+    'Camille', 'Louis', 'Chloé', 'Pierre', 'Léa', 'Hugo', 'Jeanne', 'Lucas', 'Inès', 'Thomas',
+    'Manon', 'Baptiste', 'Zoé', 'Julien', 'Amélie', 'Emma', 'Jade', 'Lina', 'Noah', 'Adam',
+    'Léo', 'Gabriel', 'Raphaël', 'Arthur', 'Maël', 'Nolan', 'Sacha', 'Yanis', 'Rayan', 'Enzo',
+    'Mehdi', 'Sarah', 'Nora', 'Maya', 'Imane', 'Kenza', 'Omar', 'Youssef', 'Amina', 'Milan',
+    'Louna', 'Nicolas', 'Clara', 'Paul', 'Julie', 'Anaïs', 'Salomé', 'Aya', 'Ibrahim', 'Nina',
+    'Lily', 'Giulia', 'Sofiane', 'Bilal', 'Fatou', 'Aïcha', 'Meryem', 'Eden', 'Aaron', 'Anna',
+    'Hana', 'Yara', 'Leïla', 'Rania', 'Khalil', 'Selma', 'Nassim', 'Farah', 'Sami', 'Léna',
+    'Ilyes', 'Imran', 'Yasmine', 'Théo', 'Elsa', 'Oscar', 'Alice', 'Victor', 'Romane', 'Naïm'
+  ];
+
+  /* Spitznamen fuer die Schueler-App: "Camille Croissant" & Co. */
+  M.SURNOMS = [
+    'Croissant', 'Macaron', 'Baguette', 'Éclair', 'Praliné', 'Cannelle', 'Pistache',
+    'Framboise', 'Caramel', 'Vanille', 'Myrtille', 'Citron', 'Chocolat', 'Brioche', 'Nougat'
+  ];
+
+  M.TYPES = ['mcq', 'vf', 'text', 'gap', 'matching', 'order'];
+
+  /* Zwei Spielarten: der Punkte-Marathon und das Escape-Spiel um den Tresor. */
+  M.MODES = ['marathon', 'escape'];
+
+  /* Bausteine fuer Stations-Codes im Escape-Modus. */
+  M.CODE_POOLS = {
+    letters: 'ABCDEFGHJKLMNPRSTUVWXYZ'.split(''),
+    digits: '0123456789'.split(''),
+    colors: ['ROUGE', 'BLEU', 'VERT', 'JAUNE', 'NOIR', 'ROSE', 'VIOLET', 'ORANGE'],
+    symbols: ['★', '▲', '●', '■', '◆', '☀', '☂', '✿'],
+    macarons: ['FRAMBOISE', 'PISTACHE', 'LAVANDE', 'CITRON', 'MYRTILLE', 'CHOCOLAT', 'VANILLE', 'CARAMEL']
+  };
+
+  /* ---------- kleine Helfer ---------- */
+
+  M.uid = function (prefix) {
+    return (prefix || 'id') + '_' +
+      Date.now().toString(36) + '_' +
+      Math.random().toString(36).slice(2, 8);
+  };
+
+  M.clamp = function (value, min, max) {
+    var n = Number(value);
+    if (!isFinite(n)) n = min;
+    return Math.min(max, Math.max(min, n));
+  };
+
+  M.esc = function (value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  /* Fisher-Yates – mischt eine Kopie, das Original bleibt unberuehrt. */
+  M.shuffle = function (list) {
+    var out = (list || []).slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  };
+
+  /* Wie shuffle, vermeidet aber die unveraenderte Ausgangsreihenfolge –
+     sonst steht die Loesung einer Reihenfolge-Aufgabe schon fertig da. */
+  M.melangerVraiment = function (list) {
+    var source = (list || []).slice();
+    if (source.length < 2) return source;
+    var depart = source.join('\u0000');
+    var out = source;
+    for (var essai = 0; essai < 12; essai++) {
+      out = M.shuffle(source);
+      if (out.join('\u0000') !== depart) return out;
+    }
+    /* Notfalls die ersten beiden tauschen. */
+    out = source.slice();
+    var tmp = out[0];
+    out[0] = out[1];
+    out[1] = tmp;
+    return out;
+  };
+
+  M.randomInt = function (min, max) {
+    if (max < min) max = min;
+    return min + Math.floor(Math.random() * (max - min + 1));
+  };
+
+  M.pickOne = function (list) {
+    if (!list || !list.length) return '';
+    return list[Math.floor(Math.random() * list.length)];
+  };
+
+  M.flavorFor = function (index) {
+    return M.FLAVORS[index % M.FLAVORS.length];
+  };
+
+  /* Antworten vergleichbar machen: Kleinschreibung, Leerzeichen, Satzzeichen,
+     auf Wunsch auch Akzente (é -> e), damit ein fehlendes Accent aigu nicht
+     gleich die ganze Antwort kostet. Apostrophe werden vereinheitlicht. */
+  M.normalizeAnswer = function (value, ignoreAccents) {
+    var s = String(value === null || value === undefined ? '' : value);
+    s = s.replace(/[‘’ʼ´`]/g, "'");
+    s = s.toLowerCase().trim();
+    if (ignoreAccents) {
+      if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+      s = s.replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+    }
+    s = s.replace(/[.,;:!?¡¿"»«]/g, '');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  };
+
+  /* "vais|va" -> ["vais", "va"];  Zeilenumbrueche zaehlen ebenfalls als Trenner. */
+  M.splitAnswers = function (value) {
+    if (Array.isArray(value)) {
+      return value.map(function (v) { return String(v).trim(); }).filter(Boolean);
+    }
+    return String(value || '')
+      .split(/[|\n]/)
+      .map(function (v) { return v.trim(); })
+      .filter(Boolean);
+  };
+
+  /* Codes werden grosszuegig verglichen: Gross-/Kleinschreibung und
+     Leerzeichen oder Bindestriche zwischen den Teilen sind egal. */
+  M.normalizeCode = function (value) {
+    return String(value === null || value === undefined ? '' : value)
+      .toUpperCase()
+      .replace(/[\s\-_.]/g, '')
+      .trim();
+  };
+
+  M.GAP_TOKEN = /_{2,}/g;
+
+  /* Zerlegt "Je ___ à l'école." in Text- und Luecken-Stuecke. */
+  M.splitGapText = function (text) {
+    var parts = [];
+    var rest = String(text || '');
+    var re = new RegExp(M.GAP_TOKEN.source, 'g');
+    var last = 0;
+    var match;
+    while ((match = re.exec(rest)) !== null) {
+      if (match.index > last) parts.push({ kind: 'text', value: rest.slice(last, match.index) });
+      parts.push({ kind: 'gap' });
+      last = match.index + match[0].length;
+    }
+    if (last < rest.length) parts.push({ kind: 'text', value: rest.slice(last) });
+    return parts;
+  };
+
+  M.countGaps = function (text) {
+    return M.splitGapText(text).filter(function (p) { return p.kind === 'gap'; }).length;
+  };
+
+  /* ---------- Datenmodell ---------- */
+
+  M.defaultSettings = function () {
+    return {
+      order: 'sequential',        // 'sequential' | 'random'
+      countMode: 'all',           // 'all' | 'fixed' | 'range'
+      count: 10,                  // bei 'fixed'
+      countMin: 5,                // bei 'range'
+      countMax: 10,               // bei 'range'
+      pick: 'start',              // bei 'sequential' + weniger Fragen: 'start' | 'random'
+      shuffleOptions: true,       // Antwortoptionen mischen
+      allowHints: true,
+      hintPenalty: 30,
+      speedBonus: true,
+      comboBonus: true,
+      showExplanations: true,
+      pointsAtEnd: false,         // Punkte erst im Ergebnis zeigen (klassisches Quiz)
+      ignoreAccents: true,        // Voreinstellung fuer neue Freitext-Fragen
+      allowStudentSettings: false // duerfen Schueler Reihenfolge/Anzahl selbst waehlen?
+    };
+  };
+
+  M.defaultQuestion = function (type, index) {
+    var i = typeof index === 'number' ? index : 0;
+    return {
+      id: M.uid('q'),
+      type: M.TYPES.indexOf(type) >= 0 ? type : 'mcq',
+      discipline: M.DISCIPLINES[i % M.DISCIPLINES.length],
+      prompt: '',
+      hint: '',
+      explanation: '',
+      options: ['', '', '', ''],
+      correctIndex: 0,
+      correctVF: 'vrai',
+      answers: [],
+      gapText: '',
+      gaps: [],
+      pairs: [],
+      items: [],
+      ignoreAccents: true,
+      /* nur im Escape-Modus benutzt */
+      code: '',
+      manualSolve: false
+    };
+  };
+
+  /* Frische Frage mit sinnvollen Startwerten je Typ. */
+  M.newQuestion = function (type, index) {
+    var q = M.defaultQuestion(type, index);
+    if (type === 'matching') {
+      q.pairs = [{ left: '', right: '' }, { left: '', right: '' }, { left: '', right: '' }];
+    } else if (type === 'order') {
+      q.items = ['', '', ''];
+    }
+    return q;
+  };
+
+  M.defaultEscape = function () {
+    return {
+      intro: '',
+      timeLimitMin: 20,       /* 0 = ohne Zeitdruck */
+      hintCostMin: 2,         /* ein Tipp kostet Minuten */
+      lockOrder: true,        /* Stationen der Reihe nach */
+      codeStyle: 'letters',
+      finalCodeMode: 'auto',  /* 'auto' = Fragmente aneinander | 'manual' */
+      finalCode: '',
+      prize: { type: 'text', text: '', phrase: '', imageData: '', imageAlt: '' }
+    };
+  };
+
+  M.createQuiz = function (title) {
+    var now = new Date().toISOString();
+    return {
+      format: M.FORMAT,
+      version: M.VERSION,
+      id: M.uid('quiz'),
+      title: title === undefined ? 'Nouveau quiz' : String(title),
+      subtitle: '',
+      author: '',
+      createdAt: now,
+      updatedAt: now,
+      mode: 'marathon',
+      settings: M.defaultSettings(),
+      escape: M.defaultEscape(),
+      questions: []
+    };
+  };
+
+  /* Bringt beliebiges (auch aelteres oder fremdes) JSON in die kanonische Form.
+     Akzeptiert bewusst auch das schlanke Format der Vorgaenger-App
+     ({ title, questions: [{ questionText, correctText, ... }] }). */
+  M.normalizeQuiz = function (raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var src = raw.quiz && Array.isArray(raw.quiz.questions) ? raw.quiz : raw;
+    if (!Array.isArray(src.questions)) return null;
+
+    var base = M.createQuiz(src.title || 'Quiz');
+    var defaults = M.defaultSettings();
+    var s = (src.settings && typeof src.settings === 'object') ? src.settings : {};
+
+    var quiz = {
+      format: M.FORMAT,
+      version: M.VERSION,
+      mode: src.mode === 'escape' ? 'escape' : 'marathon',
+      id: src.id || base.id,
+      title: String(src.title === undefined || src.title === null ? '' : src.title),
+      subtitle: String(src.subtitle || ''),
+      author: String(src.author || ''),
+      createdAt: src.createdAt || base.createdAt,
+      updatedAt: src.updatedAt || base.updatedAt,
+      settings: {
+        order: s.order === 'random' ? 'random' : defaults.order,
+        countMode: (s.countMode === 'fixed' || s.countMode === 'range') ? s.countMode : defaults.countMode,
+        count: M.clamp(s.count === undefined ? defaults.count : s.count, 1, M.MAX_QUESTIONS),
+        countMin: M.clamp(s.countMin === undefined ? defaults.countMin : s.countMin, 1, M.MAX_QUESTIONS),
+        countMax: M.clamp(s.countMax === undefined ? defaults.countMax : s.countMax, 1, M.MAX_QUESTIONS),
+        pick: s.pick === 'random' ? 'random' : defaults.pick,
+        shuffleOptions: s.shuffleOptions !== false,
+        allowHints: s.allowHints !== false,
+        hintPenalty: M.clamp(s.hintPenalty === undefined ? defaults.hintPenalty : s.hintPenalty, 0, 200),
+        speedBonus: s.speedBonus !== false,
+        comboBonus: s.comboBonus !== false,
+        showExplanations: s.showExplanations !== false,
+        pointsAtEnd: s.pointsAtEnd === true,
+        ignoreAccents: s.ignoreAccents !== false,
+        allowStudentSettings: s.allowStudentSettings === true
+      },
+      escape: M.normalizeEscape(src.escape),
+      questions: []
+    };
+
+    if (quiz.settings.countMax < quiz.settings.countMin) {
+      quiz.settings.countMax = quiz.settings.countMin;
+    }
+
+    quiz.questions = src.questions.map(function (q, index) {
+      return M.normalizeQuestion(q, index, quiz.settings.ignoreAccents);
+    }).filter(Boolean).slice(0, M.MAX_QUESTIONS);
+
+    return quiz;
+  };
+
+  M.normalizeEscape = function (raw) {
+    var base = M.defaultEscape();
+    var e = (raw && typeof raw === 'object') ? raw : {};
+    var prize = (e.prize && typeof e.prize === 'object') ? e.prize : {};
+    var typePrix = ['text', 'phrase', 'image'].indexOf(prize.type) >= 0 ? prize.type : 'text';
+    return {
+      intro: String(e.intro || ''),
+      timeLimitMin: M.clamp(e.timeLimitMin === undefined ? base.timeLimitMin : e.timeLimitMin, 0, 180),
+      hintCostMin: M.clamp(e.hintCostMin === undefined ? base.hintCostMin : e.hintCostMin, 0, 30),
+      lockOrder: e.lockOrder !== false,
+      codeStyle: M.CODE_POOLS[e.codeStyle] ? e.codeStyle : base.codeStyle,
+      finalCodeMode: e.finalCodeMode === 'manual' ? 'manual' : 'auto',
+      finalCode: String(e.finalCode || ''),
+      prize: {
+        type: typePrix,
+        text: String(prize.text || ''),
+        phrase: String(prize.phrase || ''),
+        imageData: String(prize.imageData || ''),
+        imageAlt: String(prize.imageAlt || '')
+      }
+    };
+  };
+
+  M.normalizeQuestion = function (raw, index, ignoreAccentsDefault) {
+    if (!raw || typeof raw !== 'object') return null;
+    var type = raw.type;
+    if (type === 'freetext' || type === 'texte') type = 'text';
+    if (M.TYPES.indexOf(type) < 0) type = 'mcq';
+
+    var q = M.defaultQuestion(type, index);
+    q.id = raw.id ? String(raw.id) : q.id;
+    q.discipline = String(raw.discipline || q.discipline);
+    /* questionText: Feldname der Vorgaenger-App */
+    q.prompt = String(raw.prompt || raw.questionText || '');
+    q.hint = String(raw.hint || '');
+    q.explanation = String(raw.explanation || '');
+    q.ignoreAccents = raw.ignoreAccents === undefined
+      ? (ignoreAccentsDefault !== false)
+      : raw.ignoreAccents !== false;
+
+    var options = Array.isArray(raw.options) ? raw.options.map(function (o) { return String(o === null || o === undefined ? '' : o); }) : [];
+    while (options.length < 2) options.push('');
+    q.options = options.slice(0, 6);
+    q.correctIndex = M.clamp(raw.correctIndex === undefined ? 0 : raw.correctIndex, 0, q.options.length - 1);
+    q.correctVF = raw.correctVF === 'faux' ? 'faux' : 'vrai';
+
+    /* correctText: Feldname der Vorgaenger-App */
+    q.answers = M.splitAnswers(raw.answers !== undefined ? raw.answers : raw.correctText);
+
+    q.code = M.normalizeCode(raw.code || '');
+    q.manualSolve = raw.manualSolve === true;
+
+    var pairs = Array.isArray(raw.pairs) ? raw.pairs : [];
+    q.pairs = pairs.map(function (paire) {
+      if (!paire || typeof paire !== 'object') return { left: '', right: '' };
+      return { left: String(paire.left || ''), right: String(paire.right || '') };
+    }).slice(0, 8);
+
+    q.items = (Array.isArray(raw.items) ? raw.items : [])
+      .map(function (item) { return String(item === null || item === undefined ? '' : item); })
+      .slice(0, 8);
+
+    q.gapText = String(raw.gapText || '');
+    var gapCount = M.countGaps(q.gapText);
+    var gaps = Array.isArray(raw.gaps) ? raw.gaps.map(function (g) { return String(g === null || g === undefined ? '' : g); }) : [];
+    while (gaps.length < gapCount) gaps.push('');
+    q.gaps = gaps.slice(0, Math.max(gapCount, 0));
+
+    return q;
+  };
+
+  /* Welche Angaben fehlen? Liefert Codes – die Texte stehen in der jeweiligen App. */
+  M.questionIssues = function (q) {
+    var issues = [];
+    if (!q.prompt.trim() && !(q.type === 'gap' && q.gapText.trim())) issues.push('no-prompt');
+    if (q.type === 'mcq') {
+      var filled = q.options.filter(function (o) { return o.trim(); });
+      if (filled.length < 2) issues.push('few-options');
+      if (!String(q.options[q.correctIndex] || '').trim()) issues.push('empty-correct-option');
+    }
+    if (q.type === 'text' && !q.answers.length) issues.push('no-answers');
+    if (q.type === 'matching') {
+      var complets = q.pairs.filter(function (paire) {
+        return String(paire.left).trim() && String(paire.right).trim();
+      });
+      if (complets.length < 2) issues.push('few-pairs');
+    }
+    if (q.type === 'order') {
+      var remplis = q.items.filter(function (item) { return String(item).trim(); });
+      if (remplis.length < 2) issues.push('few-items');
+    }
+    if (q.type === 'gap') {
+      var gapCount = M.countGaps(q.gapText);
+      if (!gapCount) issues.push('no-gap');
+      for (var i = 0; i < gapCount; i++) {
+        if (!String(q.gaps[i] || '').trim()) { issues.push('empty-gap'); break; }
+      }
+    }
+    return issues;
+  };
+
+  M.quizIssues = function (quiz) {
+    var list = [];
+    if (!quiz.questions.length) list.push({ index: -1, code: 'no-questions' });
+    quiz.questions.forEach(function (q, index) {
+      M.questionIssues(q).forEach(function (code) {
+        list.push({ index: index, code: code });
+      });
+      if (quiz.mode === 'escape' && !M.normalizeCode(q.code)) {
+        list.push({ index: index, code: 'no-code' });
+      }
+    });
+    if (quiz.mode === 'escape') {
+      if (quiz.escape.finalCodeMode === 'manual' && !M.normalizeCode(quiz.escape.finalCode)) {
+        list.push({ index: -1, code: 'no-final-code' });
+      }
+      if (!M.prizeIsSet(quiz.escape.prize)) {
+        list.push({ index: -1, code: 'no-prize' });
+      }
+    }
+    return list;
+  };
+
+  M.prizeIsSet = function (prize) {
+    if (!prize) return false;
+    if (prize.type === 'image') return !!prize.imageData;
+    if (prize.type === 'phrase') return !!String(prize.phrase).trim();
+    return !!String(prize.text).trim();
+  };
+
+  /* Der Tresorcode: entweder die Fragmente der gespielten Stationen
+     oder ein von der Lehrkraft gesetzter fester Code. */
+  M.finalCode = function (quiz, run) {
+    if (quiz.escape && quiz.escape.finalCodeMode === 'manual') {
+      return M.normalizeCode(quiz.escape.finalCode);
+    }
+    var liste = (run && run.questions) ? run.questions : quiz.questions;
+    return liste.map(function (q) { return M.normalizeCode(q.code); }).join('');
+  };
+
+  /* Verteilt Code-Fragmente auf die Stationen – ohne Wiederholung, solange
+     der Vorrat reicht, und nicht in der offensichtlichen Reihenfolge. */
+  M.generateCodes = function (quiz) {
+    var pool = M.CODE_POOLS[quiz.escape.codeStyle] || M.CODE_POOLS.letters;
+    var melange = M.shuffle(pool);
+    quiz.questions.forEach(function (q, i) {
+      q.code = String(melange[i % melange.length]);
+    });
+    return quiz;
+  };
+
+  /* ---------- Reihenfolge & Anzahl ---------- */
+
+  /* Wie viele Fragen werden gespielt? */
+  M.resolveCount = function (settings, total) {
+    if (!total) return 0;
+    if (settings.countMode === 'fixed') {
+      return M.clamp(settings.count, 1, total);
+    }
+    if (settings.countMode === 'range') {
+      var lo = M.clamp(settings.countMin, 1, total);
+      var hi = M.clamp(settings.countMax, lo, total);
+      return M.randomInt(lo, hi);
+    }
+    return total;
+  };
+
+  /* Baut einen Durchgang: waehlt Fragen aus, sortiert sie und mischt bei Bedarf
+     die Antwortoptionen (correctIndex wird dabei mitgezogen). */
+  M.buildRun = function (quiz, overrides) {
+    var settings = Object.assign({}, quiz.settings, overrides || {});
+    var pool = quiz.questions.slice();
+    var total = pool.length;
+    var count = M.resolveCount(settings, total);
+
+    var chosen;
+    if (settings.order === 'random') {
+      chosen = M.shuffle(pool).slice(0, count);
+    } else if (count >= total) {
+      chosen = pool;
+    } else if (settings.pick === 'random') {
+      /* Zufaellige Auswahl, aber in der vom Lehrer gesetzten Reihenfolge. */
+      var indices = M.shuffle(pool.map(function (_, i) { return i; }))
+        .slice(0, count)
+        .sort(function (a, b) { return a - b; });
+      chosen = indices.map(function (i) { return pool[i]; });
+    } else {
+      chosen = pool.slice(0, count);
+    }
+
+    var questions = chosen.map(function (q, position) {
+      var copy = JSON.parse(JSON.stringify(q));
+      copy.flavor = M.flavorFor(position);
+      if (copy.type === 'mcq' && settings.shuffleOptions) {
+        var pairs = copy.options.map(function (text, i) { return { text: text, i: i }; })
+          .filter(function (p) { return String(p.text).trim() !== ''; });
+        var mixed = M.shuffle(pairs);
+        copy.options = mixed.map(function (p) { return p.text; });
+        var newIndex = mixed.findIndex(function (p) { return p.i === q.correctIndex; });
+        copy.correctIndex = newIndex >= 0 ? newIndex : 0;
+      } else if (copy.type === 'matching') {
+        copy.pairs = copy.pairs.filter(function (paire) {
+          return String(paire.left).trim() !== '' && String(paire.right).trim() !== '';
+        });
+        /* Die rechte Spalte wird gemischt angezeigt – die Zuordnung bleibt i -> i. */
+        copy.rightOrder = M.shuffle(copy.pairs.map(function (_, i) { return i; }));
+      } else if (copy.type === 'order') {
+        copy.items = copy.items.filter(function (item) { return String(item).trim() !== ''; });
+        copy.itemOrder = M.melangerVraiment(copy.items.map(function (_, i) { return i; }));
+      } else if (copy.type === 'mcq') {
+        var kept = copy.options.map(function (text, i) { return { text: text, i: i }; })
+          .filter(function (p) { return String(p.text).trim() !== ''; });
+        copy.options = kept.map(function (p) { return p.text; });
+        var keptIndex = kept.findIndex(function (p) { return p.i === q.correctIndex; });
+        copy.correctIndex = keptIndex >= 0 ? keptIndex : 0;
+      }
+      return copy;
+    });
+
+    return { settings: settings, questions: questions, total: questions.length };
+  };
+
+  /* ---------- Antworten pruefen ---------- */
+
+  M.checkAnswer = function (question, response) {
+    if (question.type === 'mcq') {
+      return { correct: response === question.correctIndex };
+    }
+    if (question.type === 'vf') {
+      return { correct: response === question.correctVF };
+    }
+    if (question.type === 'text') {
+      var given = M.normalizeAnswer(response, question.ignoreAccents);
+      var ok = question.answers.some(function (a) {
+        return given !== '' && M.normalizeAnswer(a, question.ignoreAccents) === given;
+      });
+      return { correct: ok };
+    }
+    if (question.type === 'matching') {
+      var choix = Array.isArray(response) ? response : [];
+      var perPair = question.pairs.map(function (_, i) { return choix[i] === i; });
+      return {
+        correct: perPair.length > 0 && perPair.every(Boolean),
+        perPair: perPair
+      };
+    }
+    if (question.type === 'order') {
+      var ordre = Array.isArray(response) ? response : [];
+      var perItem = question.items.map(function (_, i) { return ordre[i] === i; });
+      return {
+        correct: perItem.length > 0 && ordre.length === question.items.length && perItem.every(Boolean),
+        perItem: perItem
+      };
+    }
+    if (question.type === 'gap') {
+      var values = Array.isArray(response) ? response : [];
+      var perGap = question.gaps.map(function (solution, i) {
+        var accepted = M.splitAnswers(solution);
+        var user = M.normalizeAnswer(values[i], question.ignoreAccents);
+        return user !== '' && accepted.some(function (a) {
+          return M.normalizeAnswer(a, question.ignoreAccents) === user;
+        });
+      });
+      return {
+        correct: perGap.length > 0 && perGap.every(Boolean),
+        perGap: perGap
+      };
+    }
+    return { correct: false };
+  };
+
+  /* Die sichtbare Musterloesung fuer das Feedback. */
+  M.correctAnswerText = function (question) {
+    if (question.type === 'mcq') return String(question.options[question.correctIndex] || '');
+    if (question.type === 'vf') return question.correctVF;
+    if (question.type === 'text') return question.answers.join(' / ');
+    if (question.type === 'gap') {
+      return question.gaps.map(function (g) { return M.splitAnswers(g)[0] || '…'; }).join(' · ');
+    }
+    if (question.type === 'matching') {
+      return question.pairs.map(function (paire) {
+        return paire.left + ' → ' + paire.right;
+      }).join(' · ');
+    }
+    if (question.type === 'order') {
+      return question.items.join(' → ');
+    }
+    return '';
+  };
+
+  /* ---------- Punkte ---------- */
+
+  M.SCORE = {
+    base: 100,
+    speedMax: 50,
+    speedWindowMs: 12000, /* Fremdsprache: etwas mehr Luft als bei reinem Reflex */
+    combo: 40,
+    comboFrom: 3
+  };
+
+  /* Punkte einer einzelnen Antwort – inklusive Aufschluesselung fuer die Anzeige. */
+  M.scoreAnswer = function (entry, streak, settings) {
+    if (!entry.correct) return { total: 0, base: 0, speed: 0, combo: 0, penalty: 0 };
+    var base = M.SCORE.base;
+    var speed = 0;
+    if (settings.speedBonus) {
+      var left = M.SCORE.speedWindowMs - Math.max(0, entry.timeMs);
+      if (left > 0) speed = Math.round(M.SCORE.speedMax * (left / M.SCORE.speedWindowMs));
+    }
+    var combo = (settings.comboBonus && streak >= M.SCORE.comboFrom) ? M.SCORE.combo : 0;
+    var penalty = entry.usedHint ? M.clamp(settings.hintPenalty, 0, 200) : 0;
+    var total = Math.max(0, base + speed + combo - penalty);
+    return { total: total, base: base, speed: speed, combo: combo, penalty: penalty };
+  };
+
+  M.summarize = function (entries, settings) {
+    var streak = 0;
+    var score = 0;
+    var correct = 0;
+    var hints = 0;
+    var timeMs = 0;
+    entries.forEach(function (entry) {
+      streak = entry.correct ? streak + 1 : 0;
+      if (entry.correct) correct++;
+      if (entry.usedHint) hints++;
+      timeMs += Math.max(0, entry.timeMs || 0);
+      score += M.scoreAnswer(entry, streak, settings).total;
+    });
+    var best = 0;
+    var current = 0;
+    entries.forEach(function (entry) {
+      current = entry.correct ? current + 1 : 0;
+      if (current > best) best = current;
+    });
+    return {
+      score: score,
+      correct: correct,
+      total: entries.length,
+      hints: hints,
+      timeMs: timeMs,
+      bestStreak: best
+    };
+  };
+
+  /* ---------- Speicher (faellt bei blockiertem localStorage still zurueck) ---------- */
+
+  M.storage = {
+    get: function (key, fallback) {
+      try {
+        var raw = global.localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    },
+    set: function (key, value) {
+      try {
+        global.localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove: function (key) {
+      try { global.localStorage.removeItem(key); } catch (e) { /* egal */ }
+    }
+  };
+
+  /* ---------- Dateien ---------- */
+
+  M.slugify = function (value) {
+    var s = String(value || '').toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    s = s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || 'quiz-macaron';
+  };
+
+  M.downloadJson = function (data, filename) {
+    M.downloadText(JSON.stringify(data, null, 2), filename, 'application/json');
+  };
+
+  M.downloadText = function (text, filename, type) {
+    var blob = new Blob([text], { type: (type || 'text/plain') + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 0);
+  };
+
+  M.readQuizFile = function (file, onDone, onError) {
+    var reader = new FileReader();
+    reader.onload = function (event) {
+      var quiz = null;
+      try {
+        quiz = M.normalizeQuiz(JSON.parse(event.target.result));
+      } catch (e) {
+        quiz = null;
+      }
+      if (quiz && quiz.questions.length) onDone(quiz);
+      else if (onError) onError();
+    };
+    reader.onerror = function () { if (onError) onError(); };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  /* ---------- Farbschema ---------- */
+
+  M.theme = {
+    KEY: 'macaron.theme',
+
+    apply: function (mode) {
+      var root = document.documentElement;
+      if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+      else root.removeAttribute('data-theme');
+      return mode;
+    },
+
+    /* Was hat die Person gewaehlt? null = noch nichts, dann gilt das System. */
+    stored: function () {
+      var mode = M.storage.get(M.theme.KEY, null);
+      return (mode === 'light' || mode === 'dark') ? mode : null;
+    },
+
+    /* Was ist gerade tatsaechlich zu sehen? */
+    effective: function () {
+      var mode = M.theme.stored();
+      if (mode) return mode;
+      try {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (e) {
+        return 'light';
+      }
+    },
+
+    init: function () {
+      return M.theme.apply(M.theme.stored());
+    },
+
+    /* Genau zwei Moeglichkeiten: hell oder dunkel. */
+    toggle: function () {
+      var suivant = M.theme.effective() === 'dark' ? 'light' : 'dark';
+      M.storage.set(M.theme.KEY, suivant);
+      M.theme.apply(suivant);
+      return suivant;
+    },
+
+    /* Das Symbol zeigt, wohin der Klick fuehrt. */
+    icon: function () {
+      return M.theme.effective() === 'dark' ? '☀️' : '🌙';
+    },
+
+    title: function () {
+      return M.theme.effective() === 'dark' ? 'Helles Farbschema' : 'Dunkles Farbschema';
+    },
+
+    titleFr: function () {
+      return M.theme.effective() === 'dark' ? 'Thème clair' : 'Thème sombre';
+    }
+  };
+
+  /* ---------- Easteregg: die Macarons wechseln das Parfum ----------
+     Zu finden, indem man „macaron" tippt oder fuenfmal auf ein Macaron klickt.
+     Die Sorten liegen als CSS-Variablen auf :root, hier werden sie getauscht. */
+
+  M.PARFUMS = [
+    {
+      id: 'classique', nom: 'classique',
+      couleurs: {
+        framboise: ['#de4f70', '#f6a0b4', '#ffe7ee'],
+        pistache:  ['#6cb175', '#a9d9ad', '#eefaea'],
+        lavande:   ['#9b7fdb', '#c5b1f0', '#f1ecff'],
+        citron:    ['#e6b23c', '#f7d783', '#fff5dc'],
+        myrtille:  ['#5f77dd', '#a3b2f2', '#e9edff'],
+        chocolat:  ['#8a5a45', '#bd8b72', '#f6e6da'],
+        vanille:   ['#d9c39a', '#f0e3c6', '#fffaf0']
+      }
+    },
+    {
+      id: 'pastel', nom: 'pastel',
+      couleurs: {
+        framboise: ['#f0a0b8', '#ffd0dd', '#fff2f6'],
+        pistache:  ['#a8d5a8', '#d4eed0', '#f3fbef'],
+        lavande:   ['#c3b0ea', '#e2d8f8', '#f7f3ff'],
+        citron:    ['#f2d68a', '#fbeec0', '#fffbec'],
+        myrtille:  ['#9aabec', '#cdd5f8', '#f0f3ff'],
+        chocolat:  ['#c49b85', '#e3c9b8', '#faf0e8'],
+        vanille:   ['#ecdfc2', '#f8f0dd', '#fffdf6']
+      }
+    },
+    {
+      id: 'neon', nom: 'néon',
+      couleurs: {
+        framboise: ['#ff2d6f', '#ff7aa5', '#ffe3ed'],
+        pistache:  ['#16d97a', '#74f0b4', '#e2fdef'],
+        lavande:   ['#a94dff', '#cf93ff', '#f3e6ff'],
+        citron:    ['#ffd60a', '#ffe97a', '#fffae0'],
+        myrtille:  ['#2f6bff', '#86a6ff', '#e6edff'],
+        chocolat:  ['#ff7a29', '#ffae78', '#ffeede'],
+        vanille:   ['#eaf23a', '#f4fa92', '#fbfddc']
+      }
+    },
+    {
+      id: 'chocolaterie', nom: 'chocolaterie',
+      couleurs: {
+        framboise: ['#8c4a3a', '#b9796a', '#f3e2da'],
+        pistache:  ['#7d7a3e', '#b2ae74', '#f0efdd'],
+        lavande:   ['#7a5f52', '#ab8e7f', '#efe4dc'],
+        citron:    ['#b9852f', '#dcb46e', '#f8ecd3'],
+        myrtille:  ['#5d4b6b', '#8e7a9e', '#eae3f0'],
+        chocolat:  ['#5a3826', '#8a6047', '#eddfd3'],
+        vanille:   ['#c9ae87', '#e6d4b6', '#fbf4e8']
+      }
+    },
+    {
+      id: 'nuit', nom: 'nuit à Paris',
+      couleurs: {
+        framboise: ['#b3204d', '#e05c85', '#f7dae4'],
+        pistache:  ['#1f7a4d', '#4faa78', '#ddf1e5'],
+        lavande:   ['#5a3d9e', '#8f76d0', '#e7e0f7'],
+        citron:    ['#b8860b', '#e0b34a', '#f9edd2'],
+        myrtille:  ['#2a3f8f', '#6377c4', '#e0e5f6'],
+        chocolat:  ['#4a2c22', '#7b5647', '#ece0d9'],
+        vanille:   ['#b9a06c', '#dcc9a1', '#f8f2e4']
+      }
+    },
+    {
+      id: 'bonbon', nom: 'bonbon',
+      couleurs: {
+        framboise: ['#ff5c8a', '#ffa3bf', '#ffe9f0'],
+        pistache:  ['#57d38a', '#9bebbd', '#e8fbf0'],
+        lavande:   ['#b07cf0', '#d5b6fa', '#f5edff'],
+        citron:    ['#ffc247', '#ffdf95', '#fff7e2'],
+        myrtille:  ['#6b8cff', '#a8bbff', '#ecf1ff'],
+        chocolat:  ['#a9705a', '#d0a18d', '#f7e9e1'],
+        vanille:   ['#ffe9a8', '#fff4d3', '#fffcf0']
+      }
+    }
+  ];
+
+  M.parfum = {
+    KEY: 'macaron.parfum',
+    CODE: 'macaron',
+
+    trouver: function (id) {
+      for (var i = 0; i < M.PARFUMS.length; i++) {
+        if (M.PARFUMS[i].id === id) return M.PARFUMS[i];
+      }
+      return M.PARFUMS[0];
+    },
+
+    current: function () {
+      return M.parfum.trouver(M.storage.get(M.parfum.KEY, 'classique'));
+    },
+
+    apply: function (id) {
+      var parfum = M.parfum.trouver(id);
+      var style = document.documentElement.style;
+      Object.keys(parfum.couleurs).forEach(function (sorte) {
+        var trio = parfum.couleurs[sorte];
+        style.setProperty('--p-' + sorte, trio[0]);
+        style.setProperty('--p-' + sorte + '-clair', trio[1]);
+        style.setProperty('--p-' + sorte + '-ganache', trio[2]);
+      });
+      return parfum;
+    },
+
+    next: function () {
+      var index = M.PARFUMS.indexOf(M.parfum.current());
+      var parfum = M.PARFUMS[(index + 1) % M.PARFUMS.length];
+      M.storage.set(M.parfum.KEY, parfum.id);
+      M.parfum.apply(parfum.id);
+      return parfum;
+    },
+
+    /* Zwei Wege zum Easteregg: „macaron" tippen oder fuenfmal auf ein Macaron
+       klicken. Beide melden das neue Parfum per Toast. */
+    init: function () {
+      M.parfum.apply(M.parfum.current().id);
+
+      var tampon = '';
+      document.addEventListener('keydown', function (event) {
+        if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+        var actif = document.activeElement;
+        /* Beim Tippen in einem Feld soll nichts passieren. */
+        if (actif && (actif.tagName === 'INPUT' || actif.tagName === 'TEXTAREA' || actif.isContentEditable)) return;
+        tampon = (tampon + event.key.toLowerCase()).slice(-M.parfum.CODE.length);
+        if (tampon === M.parfum.CODE) {
+          tampon = '';
+          M.parfum.annoncer(M.parfum.next());
+        }
+      });
+
+      var clics = 0;
+      var minuteur = null;
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest || !event.target.closest('.macaron')) return;
+        clics++;
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function () { clics = 0; }, 1500);
+        if (clics >= 5) {
+          clics = 0;
+          M.parfum.annoncer(M.parfum.next());
+        }
+      });
+    },
+
+    annoncer: function (parfum) {
+      M.toast('🎨 Parfum des macarons : ' + parfum.nom);
+    }
+  };
+
+  /* ---------- Bausteine fuer die Oberflaeche ---------- */
+
+  M.macaronHtml = function (flavor, extraClass) {
+    return '<span class="macaron ' + (extraClass || '') + '" data-flavor="' + M.esc(flavor || 'framboise') + '" aria-hidden="true">' +
+      '<i class="coque-haut"></i><i class="ganache"></i><i class="coque-bas"></i></span>';
+  };
+
+  M.toast = function (message, kind) {
+    var zone = document.querySelector('.toast-zone');
+    if (!zone) {
+      zone = document.createElement('div');
+      zone.className = 'toast-zone';
+      document.body.appendChild(zone);
+    }
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' toast--' + kind : '');
+    el.setAttribute('role', 'status');
+    el.textContent = message;
+    zone.appendChild(el);
+    setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity .3s ease';
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }, 2600);
+  };
+
+  global.Macaron = M;
+})(window);
+
+  </script>
+  <script>
+/* ==========================================================================
+   Antwort-Bausteine für alle Fragetypen.
+   Wird vom Marathon-Player UND vom Escape-Modus benutzt, damit eine Frage
+   überall gleich aussieht und gleich ausgewertet wird. Texte: französisch.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var M = global.Macaron;
+  if (!M) throw new Error('core.js muss vor answers.js geladen werden.');
+
+  var A = {};
+
+  A.LABELS = {
+    mcq: 'Choix multiple',
+    vf: 'Vrai ou faux',
+    text: 'Réponse libre',
+    gap: 'Texte à trous',
+    matching: 'Associations',
+    order: 'Remets dans l’ordre'
+  };
+
+  /* Bei diesen Typen bestätigt man die Antwort mit einem Knopf. */
+  A.needsValidate = function (q) {
+    return q.type === 'text' || q.type === 'gap' || q.type === 'matching' || q.type === 'order';
+  };
+
+  /* ---------------------------------------------------------------- HTML */
+
+  A.html = function (q) {
+    if (q.type === 'mcq') return mcqHtml(q);
+    if (q.type === 'vf') return vfHtml();
+    if (q.type === 'text') return textHtml();
+    if (q.type === 'gap') return gapHtml(q);
+    if (q.type === 'matching') return matchingHtml(q);
+    if (q.type === 'order') return orderHtml(q);
+    return '';
+  };
+
+  function mcqHtml(q) {
+    var options = q.options.map(function (opt, i) {
+      return '<button type="button" class="option" data-choice="' + i + '">' +
+        '<span class="option__key">' + (i + 1) + '</span>' +
+        '<span class="option__text">' + M.esc(opt) + '</span>' +
+        '</button>';
+    }).join('');
+    return '<div class="options">' + options + '</div>';
+  }
+
+  function vfHtml() {
+    return '<div class="vf-row">' +
+      '<button type="button" class="option" data-vf="vrai"><span class="option__key">1</span><span class="option__text">✔️ vrai</span></button>' +
+      '<button type="button" class="option" data-vf="faux"><span class="option__key">2</span><span class="option__text">✖️ faux</span></button>' +
+      '</div>';
+  }
+
+  function textHtml() {
+    return '<div class="text-answer">' +
+      '<input type="text" data-role="texte" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Écris ta réponse en français…">' +
+      '<button type="button" class="btn" data-role="valider">Valider</button>' +
+      '</div>';
+  }
+
+  function gapHtml(q) {
+    var parts = M.splitGapText(q.gapText);
+    var gapIndex = 0;
+    var phrase = parts.map(function (part) {
+      if (part.kind === 'text') return M.esc(part.value);
+      var solutions = M.splitAnswers(q.gaps[gapIndex] || '');
+      var plusLongue = solutions.reduce(function (max, mot) {
+        return Math.max(max, mot.length);
+      }, 0);
+      var taille = Math.max(7, plusLongue + 3);
+      var html = '<input type="text" class="gap-input" data-gap="' + gapIndex + '" ' +
+        'data-base="' + taille + '" style="width:calc(' + taille + 'ch + 1.2rem)" ' +
+        'autocomplete="off" spellcheck="false" ' +
+        'aria-label="Trou ' + (gapIndex + 1) + '">';
+      gapIndex++;
+      return html;
+    }).join('');
+    return '<div class="gap-phrase">' + phrase + '</div>' +
+      '<div class="row row--end"><button type="button" class="btn" data-role="valider">Valider</button></div>';
+  }
+
+  /* Zuordnung: links antippen, dann rechts – die Paare bekommen eine Nummer. */
+  function matchingHtml(q) {
+    var gauche = q.pairs.map(function (paire, i) {
+      return '<button type="button" class="lien" data-left="' + i + '">' +
+        '<span class="lien__puce"></span>' +
+        '<span class="lien__texte">' + M.esc(paire.left) + '</span>' +
+        '</button>';
+    }).join('');
+
+    var ordre = q.rightOrder || q.pairs.map(function (_, i) { return i; });
+    var droite = ordre.map(function (i) {
+      return '<button type="button" class="lien" data-right="' + i + '">' +
+        '<span class="lien__puce"></span>' +
+        '<span class="lien__texte">' + M.esc(q.pairs[i].right) + '</span>' +
+        '</button>';
+    }).join('');
+
+    return '<p class="consigne">Touche un élément à gauche, puis son partenaire à droite.</p>' +
+      '<div class="appariement">' +
+        '<div class="appariement__col">' + gauche + '</div>' +
+        '<div class="appariement__col">' + droite + '</div>' +
+      '</div>' +
+      '<div class="row row--end" style="margin-top:.7rem">' +
+        '<button type="button" class="btn btn--doux btn--mini" data-role="vider">Tout effacer</button>' +
+        '<button type="button" class="btn" data-role="valider">Valider</button>' +
+      '</div>';
+  }
+
+  /* Reihenfolge: Pfeile für alle Geräte, Ziehen zusätzlich mit der Maus. */
+  function orderHtml(q) {
+    var ordre = q.itemOrder || q.items.map(function (_, i) { return i; });
+    var lignes = ordre.map(function (i) {
+      return '<li class="classement__item" data-item="' + i + '" draggable="true">' +
+        '<span class="classement__rang"></span>' +
+        '<span class="classement__texte">' + M.esc(q.items[i]) + '</span>' +
+        '<span class="classement__fleches">' +
+          '<button type="button" class="icon-btn" data-move="up" aria-label="Monter">↑</button>' +
+          '<button type="button" class="icon-btn" data-move="down" aria-label="Descendre">↓</button>' +
+        '</span>' +
+      '</li>';
+    }).join('');
+
+    return '<p class="consigne">Mets les éléments dans le bon ordre avec les flèches.</p>' +
+      '<ol class="classement">' + lignes + '</ol>' +
+      '<div class="row row--end" style="margin-top:.7rem">' +
+        '<button type="button" class="btn" data-role="valider">Valider</button>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------- Interaktionen */
+
+  /* Verkabelt Zuordnung und Reihenfolge. mcq/vf laufen über die
+     Klick-Delegation des jeweiligen Spielmodus. */
+  A.activate = function (root, q) {
+    if (q.type === 'matching') activerAppariement(root);
+    if (q.type === 'order') activerClassement(root);
+    if (q.type === 'gap') activerLacunes(root);
+  };
+
+  /* Eine Lücke ist so breit wie ihre längste Lösung – und wächst mit, wenn
+     jemand eine längere Antwort eintippt, damit nichts abgeschnitten wirkt. */
+  function activerLacunes(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.gap-input'), function (champ) {
+      var base = parseInt(champ.getAttribute('data-base'), 10) || 7;
+      function ajuster() {
+        champ.style.width = 'calc(' + Math.max(base, champ.value.length + 2) + 'ch + 1.2rem)';
+      }
+      champ.addEventListener('input', ajuster);
+      ajuster();
+    });
+  }
+
+  function boutonsLien(root, cote) {
+    return Array.prototype.slice.call(root.querySelectorAll('[data-' + cote + ']'));
+  }
+
+  function majPuces(root) {
+    var gauches = boutonsLien(root, 'left');
+    var numero = 0;
+    var couleurs = {};
+    gauches.forEach(function (bouton) {
+      var lie = bouton.getAttribute('data-linked');
+      if (lie === null || lie === '') {
+        bouton.querySelector('.lien__puce').textContent = '';
+        bouton.classList.remove('lien--lie');
+        return;
+      }
+      numero++;
+      couleurs[lie] = numero;
+      bouton.querySelector('.lien__puce').textContent = String(numero);
+      bouton.classList.add('lien--lie');
+      bouton.style.setProperty('--teinte', teinte(numero));
+    });
+    boutonsLien(root, 'right').forEach(function (bouton) {
+      var index = bouton.getAttribute('data-right');
+      var numeroDroite = couleurs[index];
+      if (numeroDroite) {
+        bouton.querySelector('.lien__puce').textContent = String(numeroDroite);
+        bouton.classList.add('lien--lie');
+        bouton.style.setProperty('--teinte', teinte(numeroDroite));
+      } else {
+        bouton.querySelector('.lien__puce').textContent = '';
+        bouton.classList.remove('lien--lie');
+      }
+    });
+  }
+
+  function teinte(numero) {
+    var couleurs = ['var(--framboise)', 'var(--pistache)', 'var(--lavande)', 'var(--citron)', 'var(--myrtille)', 'var(--chocolat)'];
+    return couleurs[(numero - 1) % couleurs.length];
+  }
+
+  function activerAppariement(root) {
+    var zone = root.querySelector('.appariement');
+    if (!zone) return;
+
+    zone.addEventListener('click', function (event) {
+      var bouton = event.target.closest('.lien');
+      if (!bouton || bouton.disabled) return;
+
+      var actif = zone.querySelector('.lien--actif');
+
+      if (bouton.hasAttribute('data-left')) {
+        /* Ein verbundenes Element antippen löst die Verbindung wieder. */
+        if (bouton.getAttribute('data-linked')) {
+          delierGauche(zone, bouton);
+          majPuces(zone);
+          return;
+        }
+        if (actif) actif.classList.remove('lien--actif');
+        if (actif !== bouton) bouton.classList.add('lien--actif');
+        return;
+      }
+
+      /* rechte Spalte */
+      if (bouton.getAttribute('data-linked')) {
+        delierDroite(zone, bouton);
+        majPuces(zone);
+        return;
+      }
+      if (!actif || !actif.hasAttribute('data-left')) return;
+
+      actif.setAttribute('data-linked', bouton.getAttribute('data-right'));
+      bouton.setAttribute('data-linked', actif.getAttribute('data-left'));
+      actif.classList.remove('lien--actif');
+      majPuces(zone);
+    });
+
+    var vider = root.querySelector('[data-role="vider"]');
+    if (vider) {
+      vider.addEventListener('click', function () {
+        zone.querySelectorAll('.lien').forEach(function (bouton) {
+          bouton.removeAttribute('data-linked');
+          bouton.classList.remove('lien--actif', 'lien--lie');
+        });
+        majPuces(zone);
+      });
+    }
+  }
+
+  function delierGauche(zone, bouton) {
+    var index = bouton.getAttribute('data-linked');
+    var partenaire = zone.querySelector('[data-right="' + index + '"]');
+    if (partenaire) partenaire.removeAttribute('data-linked');
+    bouton.removeAttribute('data-linked');
+  }
+
+  function delierDroite(zone, bouton) {
+    var index = bouton.getAttribute('data-linked');
+    var partenaire = zone.querySelector('[data-left="' + index + '"]');
+    if (partenaire) partenaire.removeAttribute('data-linked');
+    bouton.removeAttribute('data-linked');
+  }
+
+  function activerClassement(root) {
+    var liste = root.querySelector('.classement');
+    if (!liste) return;
+
+    function majRangs() {
+      Array.prototype.forEach.call(liste.children, function (item, i) {
+        var rang = item.querySelector('.classement__rang');
+        if (rang) rang.textContent = String(i + 1);
+      });
+    }
+    majRangs();
+
+    liste.addEventListener('click', function (event) {
+      var bouton = event.target.closest('[data-move]');
+      if (!bouton) return;
+      var item = bouton.closest('.classement__item');
+      if (!item || item.classList.contains('fige')) return;
+      if (bouton.getAttribute('data-move') === 'up') {
+        if (item.previousElementSibling) liste.insertBefore(item, item.previousElementSibling);
+      } else if (item.nextElementSibling) {
+        liste.insertBefore(item.nextElementSibling, item);
+      }
+      majRangs();
+      item.querySelector('[data-move="' + bouton.getAttribute('data-move') + '"]').focus();
+    });
+
+    var tire = null;
+    liste.addEventListener('dragstart', function (event) {
+      var item = event.target.closest('.classement__item');
+      if (!item || item.classList.contains('fige')) return;
+      tire = item;
+      item.classList.add('glisse');
+      if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+    });
+    liste.addEventListener('dragover', function (event) {
+      if (!tire) return;
+      event.preventDefault();
+      var cible = event.target.closest('.classement__item');
+      if (!cible || cible === tire) return;
+      var rect = cible.getBoundingClientRect();
+      var apres = (event.clientY - rect.top) > rect.height / 2;
+      liste.insertBefore(tire, apres ? cible.nextElementSibling : cible);
+      majRangs();
+    });
+    liste.addEventListener('drop', function (event) { event.preventDefault(); });
+    liste.addEventListener('dragend', function () {
+      if (tire) tire.classList.remove('glisse');
+      tire = null;
+      majRangs();
+    });
+  }
+
+  /* -------------------------------------------------------- Auswertung */
+
+  A.read = function (q, root) {
+    if (q.type === 'text') {
+      var champ = root.querySelector('[data-role="texte"]');
+      return champ ? champ.value : '';
+    }
+    if (q.type === 'gap') {
+      return Array.prototype.map.call(root.querySelectorAll('.gap-input'), function (input) {
+        return input.value;
+      });
+    }
+    if (q.type === 'matching') {
+      var reponse = [];
+      boutonsLien(root, 'left').forEach(function (bouton) {
+        var gauche = parseInt(bouton.getAttribute('data-left'), 10);
+        var lie = bouton.getAttribute('data-linked');
+        reponse[gauche] = (lie === null || lie === '') ? -1 : parseInt(lie, 10);
+      });
+      return reponse;
+    }
+    if (q.type === 'order') {
+      return Array.prototype.map.call(root.querySelectorAll('.classement__item'), function (item) {
+        return parseInt(item.getAttribute('data-item'), 10);
+      });
+    }
+    return null;
+  };
+
+  /* Fehlt noch etwas? Dann lieber nachfragen als falsch werten. */
+  A.incomplete = function (q, response) {
+    if (q.type === 'text') return !String(response || '').trim();
+    if (q.type === 'gap') {
+      return !(response || []).some(function (v) { return String(v).trim(); });
+    }
+    if (q.type === 'matching') {
+      return (response || []).some(function (v) { return v === undefined || v < 0; });
+    }
+    return false;
+  };
+
+  A.INCOMPLETE_FR = {
+    text: 'Écris d’abord ta réponse.',
+    gap: 'Remplis au moins un trou.',
+    matching: 'Il reste des éléments sans partenaire.'
+  };
+
+  /* --------------------------------------------------- Rückmeldung zeigen */
+
+  A.mark = function (q, root, entry) {
+    Array.prototype.forEach.call(root.querySelectorAll('.option'), function (btn) {
+      btn.disabled = true;
+      var valeur = btn.hasAttribute('data-choice')
+        ? parseInt(btn.getAttribute('data-choice'), 10)
+        : btn.getAttribute('data-vf');
+      var estBonne = q.type === 'mcq' ? valeur === q.correctIndex : valeur === q.correctVF;
+      var choisi = valeur === entry.response;
+      if (estBonne) btn.classList.add('option--juste');
+      else if (choisi) btn.classList.add('option--rate');
+      else btn.classList.add('option--pale');
+    });
+
+    var champ = root.querySelector('[data-role="texte"]');
+    if (champ) {
+      champ.disabled = true;
+      champ.classList.add(entry.correct ? 'gap-input--juste' : 'gap-input--rate');
+    }
+
+    if (q.type === 'gap' && entry.perGap) {
+      Array.prototype.forEach.call(root.querySelectorAll('.gap-input'), function (input, i) {
+        input.disabled = true;
+        input.classList.add(entry.perGap[i] ? 'gap-input--juste' : 'gap-input--rate');
+      });
+    }
+
+    if (q.type === 'matching' && entry.perPair) {
+      boutonsLien(root, 'left').forEach(function (bouton) {
+        var i = parseInt(bouton.getAttribute('data-left'), 10);
+        bouton.disabled = true;
+        bouton.classList.add(entry.perPair[i] ? 'lien--juste' : 'lien--rate');
+        if (!entry.perPair[i]) {
+          var solution = document.createElement('span');
+          solution.className = 'lien__solution';
+          solution.textContent = '→ ' + q.pairs[i].right;
+          bouton.appendChild(solution);
+        }
+      });
+      boutonsLien(root, 'right').forEach(function (bouton) { bouton.disabled = true; });
+    }
+
+    if (q.type === 'order' && entry.perItem) {
+      Array.prototype.forEach.call(root.querySelectorAll('.classement__item'), function (item, position) {
+        var index = parseInt(item.getAttribute('data-item'), 10);
+        item.classList.add('fige');
+        item.setAttribute('draggable', 'false');
+        item.classList.add(index === position ? 'classement__item--juste' : 'classement__item--rate');
+        var fleches = item.querySelector('.classement__fleches');
+        if (fleches) fleches.remove();
+      });
+    }
+
+    var valider = root.querySelector('[data-role="valider"]');
+    if (valider) valider.remove();
+    var vider = root.querySelector('[data-role="vider"]');
+    if (vider) vider.remove();
+  };
+
+  /* Wie soll die Antwort der Schülerin im Rückblick dastehen? */
+  A.responseText = function (q, response) {
+    if (q.type === 'mcq') return String(q.options[response] || '');
+    if (q.type === 'vf') return String(response || '');
+    if (q.type === 'text') return String(response || '');
+    if (q.type === 'gap') {
+      return (response || []).map(function (v) { return String(v).trim() || '…'; }).join(' · ');
+    }
+    if (q.type === 'matching') {
+      return q.pairs.map(function (paire, i) {
+        var choisi = (response || [])[i];
+        var droite = (choisi >= 0 && q.pairs[choisi]) ? q.pairs[choisi].right : '…';
+        return paire.left + ' → ' + droite;
+      }).join(' · ');
+    }
+    if (q.type === 'order') {
+      return (response || []).map(function (i) { return q.items[i]; }).join(' → ');
+    }
+    return '';
+  };
+
+  M.answers = A;
+})(window);
+
+  </script>
+  <script>
+/* ==========================================================================
+   Marathon Macaron – Spiel-Engine der Oberflaeche
+   Wird von der Schueler-App UND von der Vorschau im Lehrer-Editor benutzt,
+   damit die Lehrkraft exakt das sieht, was die Klasse spaeter spielt.
+   Alle sichtbaren Texte sind franzoesisch.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var M = global.Macaron;
+  if (!M) throw new Error('core.js muss vor player.js geladen werden.');
+
+  var TYPE_LABEL_FR = M.answers.LABELS;
+
+  var BRAVO = ['Bravo !', 'Excellent !', 'Parfait !', 'Super !', 'Magnifique !', 'Délicieux !'];
+  var PRESQUE = ['Presque…', 'Pas tout à fait…', 'Dommage !', 'Encore un effort !'];
+
+  function el(html) {
+    var wrap = document.createElement('div');
+    wrap.innerHTML = html.trim();
+    return wrap.firstElementChild;
+  }
+
+  function secondes(ms) {
+    return (Math.round(ms / 100) / 10).toFixed(1).replace('.', ',');
+  }
+
+  function dureeLongue(ms) {
+    var total = Math.round(ms / 1000);
+    var min = Math.floor(total / 60);
+    var sec = total % 60;
+    if (min <= 0) return sec + ' s';
+    return min + ' min ' + (sec < 10 ? '0' : '') + sec + ' s';
+  }
+
+  /* --------------------------------------------------------------------- */
+
+  M.createPlayer = function (opts) {
+    var mount = opts.mount;
+    var quiz = opts.quiz;
+    var run = opts.run || M.buildRun(quiz, opts.overrides);
+    var settings = run.settings;
+
+    var state = {
+      index: 0,
+      entries: [],
+      answered: false,
+      usedHint: false,
+      startedAt: 0,
+      tick: null,
+      finished: false
+    };
+
+    var api = {};
+
+    /* ---------- Struktur ---------- */
+
+    mount.innerHTML =
+      '<div class="player">' +
+        '<div class="player__head">' +
+          '<div class="macaron-bar" data-zone="bar"></div>' +
+          '<div class="player__meta">' +
+            '<span data-zone="compteur"></span>' +
+            '<span data-zone="chrono"></span>' +
+            '<span class="player__score" data-zone="score"></span>' +
+          '</div>' +
+        '</div>' +
+        '<div data-zone="scene"></div>' +
+      '</div>';
+
+    var zoneBar = mount.querySelector('[data-zone="bar"]');
+    var zoneCompteur = mount.querySelector('[data-zone="compteur"]');
+    var zoneChrono = mount.querySelector('[data-zone="chrono"]');
+    var zoneScore = mount.querySelector('[data-zone="score"]');
+    var zoneScene = mount.querySelector('[data-zone="scene"]');
+
+    /* ---------- Fortschritt als Reihe von Macarons ---------- */
+
+    function renderBar() {
+      var html = '';
+      run.questions.forEach(function (q, i) {
+        var entry = state.entries[i];
+        var cls = 'macaron--s';
+        if (entry) cls += entry.correct ? '' : ' macaron--rate';
+        else if (i === state.index && !state.finished) cls += ' macaron--actif';
+        else cls += ' macaron--todo';
+        html += M.macaronHtml(q.flavor, cls);
+      });
+      zoneBar.innerHTML = html;
+    }
+
+    function scoreActuel() {
+      return M.summarize(state.entries, settings).score;
+    }
+
+    function renderMeta() {
+      if (state.finished) {
+        zoneCompteur.textContent = 'Terminé !';
+        zoneChrono.innerHTML = '';
+      } else {
+        zoneCompteur.textContent = 'Question ' + (state.index + 1) + ' / ' + run.total;
+      }
+      /* Klassisches Quiz: Punkte erst im Ergebnis. */
+      zoneScore.textContent = (settings.pointsAtEnd && !state.finished) ? '' : scoreActuel() + ' pts';
+    }
+
+    /* ---------- Chrono mit Tempo-Bonus ---------- */
+
+    function stopTick() {
+      if (state.tick) {
+        clearInterval(state.tick);
+        state.tick = null;
+      }
+    }
+
+    function renderChrono() {
+      if (state.answered || state.finished) return;
+      var passe = performance.now() - state.startedAt;
+      var reste = Math.max(0, M.SCORE.speedWindowMs - passe);
+      var part = reste / M.SCORE.speedWindowMs;
+      if (settings.speedBonus) {
+        zoneChrono.innerHTML =
+          '<span class="chrono" title="Bonus de rapidité">⏱ ' + secondes(passe) + ' s' +
+          '<span class="chrono__jauge"><i style="width:' + Math.round(part * 100) + '%"></i></span>' +
+          '</span>';
+      } else {
+        zoneChrono.innerHTML = '<span class="chrono">⏱ ' + secondes(passe) + ' s</span>';
+      }
+    }
+
+    function startTick() {
+      stopTick();
+      state.startedAt = performance.now();
+      renderChrono();
+      state.tick = setInterval(renderChrono, 200);
+    }
+
+    /* ---------- Frage anzeigen ---------- */
+
+    function currentQuestion() {
+      return run.questions[state.index];
+    }
+
+    function renderQuestion() {
+      var q = currentQuestion();
+      if (!q) { finish(); return; }
+
+      state.answered = false;
+      state.usedHint = false;
+
+      var indiceHtml = '';
+      if (settings.allowHints && q.hint) {
+        indiceHtml = '<div class="row" style="margin-top:.8rem">' +
+          '<button type="button" class="btn btn--doux btn--mini" data-role="indice">' +
+          '💡 Un indice' + (settings.hintPenalty > 0 ? ' (−' + settings.hintPenalty + ' pts)' : '') +
+          '</button></div>';
+      }
+
+      var consigne = q.type === 'gap'
+        ? (q.prompt ? '<p class="question-prompt">' + M.esc(q.prompt) + '</p>' : '')
+        : '<p class="question-prompt">' + M.esc(q.prompt) + '</p>';
+
+      zoneScene.innerHTML =
+        '<div class="card card--ganache question-card" data-zone="carte">' +
+          '<div class="confetti" data-zone="confetti"></div>' +
+          '<div class="row row--between" style="margin-bottom:.2rem">' +
+            '<span class="pill pill--lavande">' + M.esc(q.discipline || TYPE_LABEL_FR[q.type]) + '</span>' +
+            '<span class="pill">' + TYPE_LABEL_FR[q.type] + '</span>' +
+          '</div>' +
+          consigne +
+          '<div data-zone="reponses">' + M.answers.html(q) + '</div>' +
+          '<div data-zone="indice">' + indiceHtml + '</div>' +
+          '<div data-zone="feedback"></div>' +
+        '</div>';
+
+      M.answers.activate(zoneScene, q);
+
+      var premier = zoneScene.querySelector('[data-role="texte"], .gap-input');
+      if (premier) premier.focus();
+
+      renderBar();
+      renderMeta();
+      startTick();
+    }
+
+    /* ---------- Antwort auswerten ---------- */
+
+    function repondre(reponse) {
+      if (state.answered || state.finished) return;
+      var q = currentQuestion();
+      if (!q) return;
+
+      if (M.answers.incomplete(q, reponse)) {
+        M.toast(M.answers.INCOMPLETE_FR[q.type] || 'Il manque quelque chose.', 'erreur');
+        return;
+      }
+
+      state.answered = true;
+      stopTick();
+
+      var timeMs = Math.max(0, performance.now() - state.startedAt);
+      var verdict = M.checkAnswer(q, reponse);
+
+      var entry = {
+        questionId: q.id,
+        index: state.index,
+        type: q.type,
+        prompt: q.prompt || q.gapText,
+        discipline: q.discipline,
+        flavor: q.flavor,
+        correct: !!verdict.correct,
+        perGap: verdict.perGap || null,
+        perPair: verdict.perPair || null,
+        perItem: verdict.perItem || null,
+        response: reponse,
+        responseText: M.answers.responseText(q, reponse),
+        correctText: M.correctAnswerText(q),
+        explanation: q.explanation || '',
+        timeMs: timeMs,
+        usedHint: state.usedHint
+      };
+      state.entries[state.index] = entry;
+
+      var streak = 0;
+      for (var i = 0; i <= state.index; i++) {
+        streak = (state.entries[i] && state.entries[i].correct) ? streak + 1 : 0;
+      }
+      entry.points = M.scoreAnswer(entry, streak, settings);
+
+      M.answers.mark(q, zoneScene, entry);
+      var boutonIndice = zoneScene.querySelector('[data-role="indice"]');
+      if (boutonIndice) boutonIndice.remove();
+      if (entry.correct) effetJuste(q.flavor); else effetRate();
+      renderFeedback(q, entry);
+      renderBar();
+      renderMeta();
+    }
+
+    function renderFeedback(q, entry) {
+      var dernier = state.index >= run.total - 1;
+      var p = entry.points;
+      var detail = [];
+      if (p.base) detail.push(p.base + ' de base');
+      if (p.speed) detail.push('+' + p.speed + ' rapidité');
+      if (p.combo) detail.push('+' + p.combo + ' série');
+      if (p.penalty) detail.push('−' + p.penalty + ' indice');
+
+      var lignes = '';
+      if (!entry.correct && entry.correctText) {
+        lignes += '<p class="feedback__line"><strong>Réponse correcte :</strong> ' + M.esc(entry.correctText) + '</p>';
+      }
+      if (entry.correct && q.type === 'gap' && entry.correctText) {
+        lignes += '<p class="feedback__line muted">' + M.esc(entry.correctText) + '</p>';
+      }
+      if (settings.showExplanations && entry.explanation) {
+        lignes += '<p class="feedback__line muted">💬 ' + M.esc(entry.explanation) + '</p>';
+      }
+
+      var zone = zoneScene.querySelector('[data-zone="feedback"]');
+      zone.innerHTML =
+        '<div class="feedback ' + (entry.correct ? 'feedback--juste' : 'feedback--rate') + '">' +
+          '<div class="feedback__title">' +
+            (entry.correct ? '🍬 ' + M.pickOne(BRAVO) : '🥐 ' + M.pickOne(PRESQUE)) +
+            (entry.correct && !settings.pointsAtEnd
+              ? '<span class="feedback__points" title="' + M.esc(detail.join(' · ')) + '">+' + p.total + ' pts</span>'
+              : '') +
+          '</div>' +
+          lignes +
+          '<div class="row row--end" style="margin-top:.5rem">' +
+            '<button type="button" class="btn" data-role="suivant">' +
+            (dernier ? 'Voir le résultat 🏁' : 'Question suivante →') +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      var suivant = zone.querySelector('[data-role="suivant"]');
+      if (suivant) suivant.focus();
+    }
+
+    /* ---------- Effekte ---------- */
+
+    function effetJuste(flavor) {
+      var carte = zoneScene.querySelector('[data-zone="carte"]');
+      var couche = zoneScene.querySelector('[data-zone="confetti"]');
+      if (carte) {
+        carte.classList.remove('fx-rate');
+        void carte.offsetWidth;
+        carte.classList.add('fx-juste');
+      }
+      if (!couche) return;
+      var couleurs = ['#de4f70', '#6cb175', '#9b7fdb', '#e6b23c', '#5f77dd', '#f6a0b4'];
+      var html = '';
+      for (var i = 0; i < 24; i++) {
+        var taille = 7 + Math.floor(Math.random() * 7);
+        html += '<span style="left:' + (Math.random() * 100).toFixed(1) + '%;' +
+          'width:' + taille + 'px;height:' + Math.round(taille * 0.8) + 'px;' +
+          'background:' + couleurs[Math.floor(Math.random() * couleurs.length)] + ';' +
+          'animation-delay:' + Math.floor(Math.random() * 180) + 'ms"></span>';
+      }
+      couche.innerHTML = html;
+      setTimeout(function () { if (couche) couche.innerHTML = ''; }, 1250);
+    }
+
+    function effetRate() {
+      var carte = zoneScene.querySelector('[data-zone="carte"]');
+      if (!carte) return;
+      carte.classList.remove('fx-juste');
+      void carte.offsetWidth;
+      carte.classList.add('fx-rate');
+    }
+
+    /* ---------- Ergebnis ---------- */
+
+    function finish() {
+      state.finished = true;
+      stopTick();
+      var bilan = M.summarize(state.entries, settings);
+
+      var macarons = state.entries.map(function (entry) {
+        return M.macaronHtml(entry.flavor, entry.correct ? '' : 'macaron--todo');
+      }).join('');
+
+      var recap = state.entries.map(function (entry, i) {
+        var ligne = '<div class="recap__item ' + (entry.correct ? 'recap__item--juste' : 'recap__item--rate') + '">' +
+          '<span class="recap__mark">' + (entry.correct ? '✅' : '❌') + '</span>' +
+          '<div>' +
+            '<div class="recap__q">' + (i + 1) + '. ' + M.esc(entry.prompt) + '</div>' +
+            '<div class="muted small">Ta réponse : ' + M.esc(entry.responseText || '—') + '</div>' +
+            (entry.correct ? '' : '<div class="small">Réponse correcte : <strong>' + M.esc(entry.correctText) + '</strong></div>') +
+          '</div>' +
+        '</div>';
+        return ligne;
+      }).join('');
+
+      var pourcent = bilan.total ? Math.round((bilan.correct / bilan.total) * 100) : 0;
+      var mot, titre;
+      if (pourcent >= 90) {
+        titre = 'Félicitations';
+        mot = 'Chef pâtissier·ère de la langue française ! 🏆';
+      } else if (pourcent >= 70) {
+        titre = 'Bravo';
+        mot = 'Très bon marathon ! Encore quelques macarons et c’est parfait.';
+      } else if (pourcent >= 45) {
+        titre = 'Bien joué';
+        mot = 'Bon début — la pâte monte bien !';
+      } else {
+        titre = 'Courage';
+        mot = 'Le four chauffe encore… reprends le marathon, tu vas y arriver !';
+      }
+
+      var boutons = '';
+      if (opts.onReplay) {
+        boutons += '<button type="button" class="btn" data-role="rejouer">🔁 ' +
+          M.esc(opts.replayLabel || 'Rejouer') + '</button>';
+      }
+      if (opts.onQuit) {
+        boutons += '<button type="button" class="btn btn--doux" data-role="quitter">' +
+          M.esc(opts.quitLabel || 'Changer de quiz') + '</button>';
+      }
+
+      zoneScene.innerHTML =
+        '<div class="card card--ganache center">' +
+          '<h2>' + titre + ', ' + M.esc(opts.playerName || 'champion·ne') + ' !</h2>' +
+          '<div class="boite">' + macarons + '</div>' +
+          '<div class="result-score">' + bilan.score + '</div>' +
+          '<p class="muted small">points au Marathon des Macarons</p>' +
+          '<div class="stats-grid">' +
+            '<div class="stat"><b>' + bilan.correct + ' / ' + bilan.total + '</b><span>bonnes réponses</span></div>' +
+            '<div class="stat"><b>' + pourcent + ' %</b><span>de réussite</span></div>' +
+            '<div class="stat"><b>' + bilan.bestStreak + '</b><span>meilleure série</span></div>' +
+            '<div class="stat"><b>' + dureeLongue(bilan.timeMs) + '</b><span>temps total</span></div>' +
+          '</div>' +
+          '<p>' + mot + '</p>' +
+          '<div class="row row--center">' + boutons + '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Correction</h3>' +
+          '<div class="recap">' + recap + '</div>' +
+        '</div>';
+
+      renderBar();
+      renderMeta();
+      if (opts.onFinish) opts.onFinish(bilan, state.entries, run);
+    }
+
+    /* ---------- Ereignisse ---------- */
+
+    function onClick(event) {
+      var cible = event.target.closest('[data-choice], [data-vf], [data-role]');
+      if (!cible || !mount.contains(cible)) return;
+
+      if (cible.hasAttribute('data-choice')) {
+        repondre(parseInt(cible.getAttribute('data-choice'), 10));
+        return;
+      }
+      if (cible.hasAttribute('data-vf')) {
+        repondre(cible.getAttribute('data-vf'));
+        return;
+      }
+      var role = cible.getAttribute('data-role');
+      if (role === 'valider') {
+        repondre(M.answers.read(currentQuestion(), zoneScene));
+      } else if (role === 'suivant') {
+        suivante();
+      } else if (role === 'indice') {
+        montrerIndice();
+      } else if (role === 'rejouer') {
+        api.destroy();
+        opts.onReplay();
+      } else if (role === 'quitter') {
+        api.destroy();
+        opts.onQuit();
+      }
+    }
+
+    function montrerIndice() {
+      var q = currentQuestion();
+      if (!q || state.answered) return;
+      state.usedHint = true;
+      var zone = zoneScene.querySelector('[data-zone="indice"]');
+      if (zone) zone.innerHTML = '<div class="hint-box">💡 ' + M.esc(q.hint) + '</div>';
+    }
+
+    function suivante() {
+      if (state.index >= run.total - 1) { finish(); return; }
+      state.index++;
+      renderQuestion();
+    }
+
+    function onKeydown(event) {
+      if (state.finished) return;
+      var actif = document.activeElement;
+      var dansChamp = actif && (actif.tagName === 'INPUT' || actif.tagName === 'TEXTAREA');
+
+      if (event.key === 'Enter') {
+        if (state.answered) {
+          event.preventDefault();
+          suivante();
+          return;
+        }
+        var q = currentQuestion();
+        if (q && M.answers.needsValidate(q)) {
+          event.preventDefault();
+          repondre(M.answers.read(q, zoneScene));
+        }
+        return;
+      }
+
+      if (state.answered || dansChamp) return;
+
+      var q2 = currentQuestion();
+      if (!q2) return;
+      if (q2.type === 'mcq' && /^[1-9]$/.test(event.key)) {
+        var i = parseInt(event.key, 10) - 1;
+        if (i < q2.options.length) { event.preventDefault(); repondre(i); }
+      } else if (q2.type === 'vf') {
+        if (event.key === '1' || event.key.toLowerCase() === 'v') { event.preventDefault(); repondre('vrai'); }
+        else if (event.key === '2' || event.key.toLowerCase() === 'f') { event.preventDefault(); repondre('faux'); }
+      }
+    }
+
+    mount.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeydown);
+
+    api.destroy = function () {
+      stopTick();
+      mount.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKeydown);
+      mount.innerHTML = '';
+    };
+    api.run = run;
+
+    renderQuestion();
+    return api;
+  };
+
+  M.TYPE_LABEL_FR = TYPE_LABEL_FR;
+})(window);
+
+  </script>
+  <script>
+/* ==========================================================================
+   Le Coffre à Macarons – Escape-Modus
+   Jede gelöste Station gibt ein Code-Fragment frei; zusammen öffnen sie den
+   Tresor. Mit Countdown, Tipps gegen Zeit und Freigabe durch die Lehrkraft.
+   Wird von der Schüler-App und von der Vorschau im Atelier benutzt.
+   Alle sichtbaren Texte sind französisch.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var M = global.Macaron;
+  if (!M) throw new Error('core.js muss vor escape.js geladen werden.');
+
+  function mmss(ms) {
+    var total = Math.max(0, Math.round(ms / 1000));
+    var min = Math.floor(total / 60);
+    var sec = total % 60;
+    return min + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function dureeLongue(ms) {
+    var total = Math.max(0, Math.round(ms / 1000));
+    var min = Math.floor(total / 60);
+    var sec = total % 60;
+    if (!min) return sec + ' s';
+    return min + ' min ' + (sec < 10 ? '0' : '') + sec + ' s';
+  }
+
+  M.createEscape = function (opts) {
+    var mount = opts.mount;
+    var quiz = opts.quiz;
+    var run = opts.run || M.buildRun(quiz, opts.overrides);
+    var esc = quiz.escape;
+    var stations = run.questions;
+    var codeAttendu = M.finalCode(quiz, run);
+
+    var etat = {
+      resolues: {},        /* index -> true */
+      indices: {},         /* index -> true */
+      essais: {},          /* index -> Anzahl */
+      ouverte: null,       /* gerade geöffnete Station */
+      debut: Date.now(),
+      resteMs: (esc.timeLimitMin || 0) * 60000,
+      sansChrono: !esc.timeLimitMin,
+      enPause: false,
+      pauseDebut: 0,
+      fini: false,
+      reussi: false,
+      tempsEcoule: false,
+      tick: null
+    };
+
+    var api = {};
+
+    mount.innerHTML = '<div class="coffre"><div data-zone="scene"></div></div>';
+    var scene = mount.querySelector('[data-zone="scene"]');
+
+    /* ------------------------------------------------------------ Chrono */
+
+    function stopTick() {
+      if (etat.tick) { clearInterval(etat.tick); etat.tick = null; }
+    }
+
+    function startTick() {
+      stopTick();
+      etat.tick = setInterval(function () {
+        if (etat.fini || etat.enPause) return;
+        if (!etat.sansChrono) {
+          etat.resteMs -= 250;
+          if (etat.resteMs <= 0) {
+            etat.resteMs = 0;
+            tempsEcoule();
+            return;
+          }
+        }
+        majChrono();
+      }, 250);
+    }
+
+    function tempsEcoule() {
+      etat.tempsEcoule = true;
+      etat.fini = true;
+      stopTick();
+      renderFin(false);
+    }
+
+    function tempsUtilise() {
+      return Date.now() - etat.debut;
+    }
+
+    function chronoHtml() {
+      if (etat.sansChrono) {
+        return '<span class="chrono-grand">⏱ ' + mmss(tempsUtilise()) + '</span>';
+      }
+      var presse = etat.resteMs <= 60000;
+      return '<span class="chrono-grand' + (presse ? ' chrono-grand--presse' : '') + '">⏱ ' +
+        mmss(etat.resteMs) + '</span>';
+    }
+
+    function majChrono() {
+      var zone = scene.querySelector('[data-zone="chrono"]');
+      if (zone) zone.innerHTML = chronoHtml();
+    }
+
+    /* ------------------------------------------------------------- Plan */
+
+    function nbResolues() {
+      return Object.keys(etat.resolues).length;
+    }
+
+    function stationAccessible(index) {
+      if (etat.resolues[index]) return true;
+      if (!esc.lockOrder) return true;
+      for (var i = 0; i < index; i++) {
+        if (!etat.resolues[i]) return false;
+      }
+      return true;
+    }
+
+    function barreHtml() {
+      return '<div class="coffre__barre">' +
+        '<span data-zone="chrono">' + chronoHtml() + '</span>' +
+        '<span class="pill pill--pistache">' + nbResolues() + ' / ' + stations.length + ' salles</span>' +
+        (etat.sansChrono ? '' :
+          '<button type="button" class="btn btn--doux btn--mini" data-role="pause">' +
+          (etat.enPause ? '▶ Reprendre' : '⏸ Pause') + '</button>') +
+      '</div>';
+    }
+
+    function bandeCodeHtml() {
+      return '<div class="code-bande">' + stations.map(function (q, i) {
+        var trouve = etat.resolues[i];
+        return '<span class="code-case' + (trouve ? ' code-case--trouve' : '') + '">' +
+          (trouve ? M.esc(M.normalizeCode(q.code)) : '?') + '</span>';
+      }).join('') + '</div>';
+    }
+
+    function renderPlan() {
+      etat.ouverte = null;
+
+      var salles = stations.map(function (q, i) {
+        var resolue = etat.resolues[i];
+        var accessible = stationAccessible(i);
+        var classe = 'salle' + (resolue ? ' salle--resolue' : (accessible ? ' salle--ouverte' : ''));
+        return '<button type="button" class="' + classe + '" data-station="' + i + '"' +
+            (accessible ? '' : ' disabled') + '>' +
+          '<span class="salle__tete">' +
+            '<span class="salle__num">' + (resolue ? '✓' : (accessible ? (i + 1) : '🔒')) + '</span>' +
+            '<span class="salle__titre">' + M.esc(q.discipline || ('Salle ' + (i + 1))) + '</span>' +
+          '</span>' +
+          '<span class="salle__type">' + M.esc(M.answers.LABELS[q.type] || '') +
+            (q.manualSolve ? ' · 👩‍🏫' : '') + '</span>' +
+          (resolue
+            ? '<span class="salle__gain">' + M.esc(M.normalizeCode(q.code)) + '</span>'
+            : '') +
+        '</button>';
+      }).join('');
+
+      var toutesResolues = nbResolues() === stations.length;
+      var consigneCode = esc.finalCodeMode === 'manual'
+        ? 'Entre le code que ton professeur a annoncé.'
+        : 'Assemble les fragments trouvés pour former le code.';
+
+      scene.innerHTML =
+        barreHtml() +
+        (etat.enPause
+          ? '<div class="card center"><h3>⏸ Pause</h3><p class="muted">Le chrono est arrêté.</p></div>'
+          : bandeCodeHtml() +
+            '<div class="salles">' + salles + '</div>' +
+            '<div class="card card--ganache tresor" data-zone="tresor">' +
+              '<div class="tresor__porte" aria-hidden="true">🔐</div>' +
+              '<h3>Le coffre à macarons</h3>' +
+              '<p class="muted small">' + consigneCode +
+                (toutesResolues ? '' : ' Il reste des salles à ouvrir.') + '</p>' +
+              '<div class="code-entree">' +
+                '<input type="text" data-role="code" autocomplete="off" spellcheck="false" ' +
+                  'placeholder="CODE" aria-label="Code du coffre">' +
+                '<button type="button" class="btn" data-role="ouvrir">Ouvrir le coffre</button>' +
+              '</div>' +
+              '<p class="small" data-zone="refus"></p>' +
+            '</div>');
+
+      if (etat.enPause) return;
+      if (toutesResolues) {
+        var champ = scene.querySelector('[data-role="code"]');
+        if (champ) champ.focus();
+      }
+    }
+
+    /* ---------------------------------------------------------- Station */
+
+    function renderStation(index) {
+      var q = stations[index];
+      if (!q) return;
+      etat.ouverte = index;
+
+      if (etat.resolues[index]) { renderStationResolue(index); return; }
+
+      var indiceHtml = '';
+      if (q.hint && !etat.indices[index]) {
+        indiceHtml = '<button type="button" class="btn btn--doux btn--mini" data-role="indice">💡 Un indice' +
+          (esc.hintCostMin > 0 ? ' (−' + esc.hintCostMin + ' min)' : '') + '</button>';
+      } else if (q.hint) {
+        indiceHtml = '<div class="hint-box">💡 ' + M.esc(q.hint) + '</div>';
+      }
+
+      var corps;
+      if (q.manualSolve) {
+        corps = '<div class="prof-panneau">' +
+          '<p class="small">Cette épreuve se fait à l’oral. Montre à ton professeur que tu l’as réussie – ' +
+          'il entrera le code de la salle pour la déverrouiller.</p>' +
+          '<div class="code-entree">' +
+            '<input type="password" data-role="codeProf" autocomplete="off" placeholder="Code du professeur" aria-label="Code du professeur">' +
+            '<button type="button" class="btn btn--lavande" data-role="deverrouiller">Déverrouiller</button>' +
+          '</div>' +
+          '<p class="small" data-zone="refusProf"></p>' +
+        '</div>';
+      } else {
+        corps = '<div data-zone="reponses">' + M.answers.html(q) + '</div>';
+      }
+
+      scene.innerHTML =
+        barreHtml() +
+        '<div class="card card--ganache question-card" data-zone="carte">' +
+          '<div class="confetti" data-zone="confetti"></div>' +
+          '<div class="row row--between" style="margin-bottom:.2rem">' +
+            '<span class="pill pill--lavande">' + M.esc(q.discipline || ('Salle ' + (index + 1))) + '</span>' +
+            '<span class="pill">Salle ' + (index + 1) + ' / ' + stations.length + '</span>' +
+          '</div>' +
+          (q.prompt ? '<p class="question-prompt">' + M.esc(q.prompt) + '</p>' : '') +
+          corps +
+          '<div data-zone="indice" style="margin-top:.8rem">' + indiceHtml + '</div>' +
+          '<div data-zone="feedback"></div>' +
+          '<div class="row" style="margin-top:.9rem">' +
+            '<button type="button" class="btn btn--doux btn--mini" data-role="plan">← Retour au plan</button>' +
+          '</div>' +
+        '</div>';
+
+      if (!q.manualSolve) M.answers.activate(scene, q);
+      var premier = scene.querySelector('[data-role="texte"], .gap-input, [data-role="codeProf"]');
+      if (premier) premier.focus();
+    }
+
+    /* Eine offene Salle kann man wieder aufschlagen – dann steht dort die
+       Lösung und das Fragment, aber nichts lässt sich erneut beantworten. */
+    function renderStationResolue(index) {
+      var q = stations[index];
+      scene.innerHTML =
+        barreHtml() +
+        '<div class="card card--ganache" data-zone="carte">' +
+          '<div class="row row--between" style="margin-bottom:.2rem">' +
+            '<span class="pill pill--pistache">✓ ' + M.esc(q.discipline || ('Salle ' + (index + 1))) + '</span>' +
+            '<span class="pill">Salle ' + (index + 1) + ' / ' + stations.length + '</span>' +
+          '</div>' +
+          (q.prompt ? '<p class="question-prompt">' + M.esc(q.prompt) + '</p>' : '') +
+          '<p class="feedback__line">Solution : <strong>' + M.esc(M.correctAnswerText(q)) + '</strong></p>' +
+          (q.explanation ? '<p class="feedback__line muted">💬 ' + M.esc(q.explanation) + '</p>' : '') +
+          '<div class="station__gain">Fragment du code<b>' + M.esc(M.normalizeCode(q.code)) + '</b></div>' +
+          '<div class="row" style="margin-top:.9rem">' +
+            '<button type="button" class="btn btn--doux btn--mini" data-role="plan">← Retour au plan</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function reinitialiserStation() {
+      if (etat.ouverte === null) return;
+      renderStation(etat.ouverte);
+    }
+
+    /* --------------------------------------------------------- Antworten */
+
+    function repondre(reponse) {
+      var index = etat.ouverte;
+      if (index === null || etat.resolues[index] || etat.fini) return;
+      var q = stations[index];
+
+      if (M.answers.incomplete(q, reponse)) {
+        M.toast(M.answers.INCOMPLETE_FR[q.type] || 'Il manque quelque chose.', 'erreur');
+        return;
+      }
+
+      etat.essais[index] = (etat.essais[index] || 0) + 1;
+      var verdict = M.checkAnswer(q, reponse);
+
+      if (verdict.correct) {
+        resoudre(index, {
+          correct: true,
+          perGap: verdict.perGap || null,
+          perPair: verdict.perPair || null,
+          perItem: verdict.perItem || null,
+          response: reponse
+        });
+        return;
+      }
+
+      /* Falsch: Station bleibt offen, es darf weiter probiert werden. */
+      effetRate();
+      var zone = scene.querySelector('[data-zone="feedback"]');
+      if (zone) {
+        zone.innerHTML =
+          '<div class="feedback feedback--rate">' +
+            '<div class="feedback__title">🥐 Ce n’est pas encore ça…</div>' +
+            '<p class="feedback__line small">Essai ' + etat.essais[index] + '. La salle reste fermée – réessaie !</p>' +
+            '<div class="row row--end"><button type="button" class="btn" data-role="reessayer">Réessayer</button></div>' +
+          '</div>';
+      }
+      var widget = scene.querySelector('[data-zone="reponses"]');
+      if (widget) {
+        Array.prototype.forEach.call(widget.querySelectorAll('button, input'), function (el) {
+          el.disabled = true;
+        });
+      }
+    }
+
+    function resoudre(index, entry) {
+      var q = stations[index];
+      etat.resolues[index] = true;
+
+      if (entry && !q.manualSolve) {
+        M.answers.mark(q, scene, entry);
+      }
+      effetJuste(q.flavor);
+
+      var zone = scene.querySelector('[data-zone="feedback"]');
+      var dernier = nbResolues() === stations.length;
+      if (zone) {
+        zone.innerHTML =
+          '<div class="feedback feedback--juste">' +
+            '<div class="feedback__title">🍬 Salle ouverte !</div>' +
+            (q.explanation ? '<p class="feedback__line muted">💬 ' + M.esc(q.explanation) + '</p>' : '') +
+            '<div class="station__gain">Fragment du code<b>' + M.esc(M.normalizeCode(q.code)) + '</b></div>' +
+            '<div class="row row--end" style="margin-top:.6rem">' +
+              '<button type="button" class="btn" data-role="plan">' +
+                (dernier ? 'Au coffre ! 🔐' : 'Retour au plan →') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        var suivant = zone.querySelector('[data-role="plan"]');
+        if (suivant) suivant.focus();
+      }
+      var indice = scene.querySelector('[data-role="indice"]');
+      if (indice) indice.remove();
+    }
+
+    function demanderIndice() {
+      var index = etat.ouverte;
+      if (index === null) return;
+      var q = stations[index];
+      if (!q.hint || etat.indices[index]) return;
+      etat.indices[index] = true;
+      if (!etat.sansChrono && esc.hintCostMin > 0) {
+        etat.resteMs = Math.max(0, etat.resteMs - esc.hintCostMin * 60000);
+        majChrono();
+        M.toast('−' + esc.hintCostMin + ' min ⏱', 'erreur');
+        if (etat.resteMs === 0) { tempsEcoule(); return; }
+      }
+      var zone = scene.querySelector('[data-zone="indice"]');
+      if (zone) zone.innerHTML = '<div class="hint-box">💡 ' + M.esc(q.hint) + '</div>';
+    }
+
+    function deverrouillerParProf() {
+      var index = etat.ouverte;
+      if (index === null) return;
+      var q = stations[index];
+      var champ = scene.querySelector('[data-role="codeProf"]');
+      var refus = scene.querySelector('[data-zone="refusProf"]');
+      var saisi = M.normalizeCode(champ ? champ.value : '');
+      if (saisi && saisi === M.normalizeCode(q.code)) {
+        etat.essais[index] = etat.essais[index] || 1;
+        resoudre(index, null);
+        return;
+      }
+      if (champ) champ.value = '';
+      if (refus) refus.textContent = 'Code incorrect.';
+    }
+
+    /* ------------------------------------------------------------ Tresor */
+
+    function tenterCode() {
+      var champ = scene.querySelector('[data-role="code"]');
+      var refus = scene.querySelector('[data-zone="refus"]');
+      var saisi = M.normalizeCode(champ ? champ.value : '');
+      if (!saisi) return;
+
+      if (saisi === codeAttendu) {
+        etat.fini = true;
+        etat.reussi = true;
+        stopTick();
+        renderFin(true);
+        return;
+      }
+
+      var tresor = scene.querySelector('[data-zone="tresor"]');
+      if (tresor) {
+        tresor.classList.remove('tresor--refus');
+        void tresor.offsetWidth;
+        tresor.classList.add('tresor--refus');
+      }
+      if (refus) {
+        refus.textContent = nbResolues() === stations.length
+          ? 'Le coffre reste fermé. Vérifie l’ordre des fragments.'
+          : 'Le coffre reste fermé. Il manque encore des salles.';
+      }
+      if (champ) { champ.value = ''; champ.focus(); }
+    }
+
+    function gainHtml() {
+      var prix = esc.prize || {};
+      if (prix.type === 'image' && prix.imageData) {
+        return '<div class="gain"><img src="' + M.esc(prix.imageData) + '" alt="' +
+          M.esc(prix.imageAlt || 'Récompense') + '"></div>';
+      }
+      if (prix.type === 'phrase' && String(prix.phrase).trim()) {
+        return '<div class="gain"><p class="gain__phrase">« ' + M.esc(prix.phrase) + ' »</p>' +
+          '<p class="small muted">Lisez la phrase à voix haute – en français !</p></div>';
+      }
+      if (String(prix.text).trim()) {
+        return '<div class="gain"><p style="margin:0;font-size:1.1rem;font-weight:700">' +
+          M.esc(prix.text) + '</p></div>';
+      }
+      return '<div class="gain"><p style="margin:0">🍬 Bravo, le coffre est ouvert !</p></div>';
+    }
+
+    function renderFin(reussi) {
+      stopTick();
+      var utilise = tempsUtilise();
+      var essais = Object.keys(etat.essais).reduce(function (somme, cle) {
+        return somme + etat.essais[cle];
+      }, 0);
+      var indices = Object.keys(etat.indices).length;
+
+      var boutons = '';
+      if (!reussi && etat.tempsEcoule) {
+        boutons += '<button type="button" class="btn btn--doux" data-role="continuer">Continuer sans chrono</button>';
+      }
+      if (opts.onReplay) {
+        boutons += '<button type="button" class="btn" data-role="rejouer">🔁 ' +
+          M.esc(opts.replayLabel || 'Recommencer') + '</button>';
+      }
+      if (opts.onQuit) {
+        boutons += '<button type="button" class="btn btn--doux" data-role="quitter">' +
+          M.esc(opts.quitLabel || 'Changer de quiz') + '</button>';
+      }
+
+      var solutions = stations.map(function (q, i) {
+        return '<div class="recap__item ' + (etat.resolues[i] ? 'recap__item--juste' : 'recap__item--rate') + '">' +
+          '<span class="recap__mark">' + (etat.resolues[i] ? '✅' : '🔒') + '</span>' +
+          '<div><div class="recap__q">' + (i + 1) + '. ' + M.esc(q.prompt || q.gapText || q.discipline) + '</div>' +
+          '<div class="small">Solution : <strong>' + M.esc(M.correctAnswerText(q)) + '</strong></div></div>' +
+        '</div>';
+      }).join('');
+
+      scene.innerHTML =
+        '<div class="card card--ganache center">' +
+          '<div class="tresor__porte" aria-hidden="true">' + (reussi ? '🎉' : '⏰') + '</div>' +
+          '<h2>' + (reussi
+            ? 'Coffre ouvert, ' + M.esc(opts.playerName || 'champion·ne') + ' !'
+            : 'Le temps est écoulé…') + '</h2>' +
+          (reussi ? gainHtml() : '<p class="muted">Le coffre reste fermé cette fois – mais rien n’est perdu !</p>') +
+          '<div class="stats-grid">' +
+            '<div class="stat"><b>' + nbResolues() + ' / ' + stations.length + '</b><span>salles ouvertes</span></div>' +
+            '<div class="stat"><b>' + dureeLongue(utilise) + '</b><span>temps passé</span></div>' +
+            '<div class="stat"><b>' + essais + '</b><span>essais</span></div>' +
+            '<div class="stat"><b>' + indices + '</b><span>indices utilisés</span></div>' +
+          '</div>' +
+          '<div class="row row--center">' + boutons + '</div>' +
+        '</div>' +
+        '<div class="card"><h3>Les salles</h3><div class="recap">' + solutions + '</div></div>';
+
+      if (reussi) effetJuste('citron');
+
+      if (opts.onFinish) {
+        opts.onFinish({
+          mode: 'escape',
+          reussi: reussi,
+          timeMs: utilise,
+          resolues: nbResolues(),
+          total: stations.length,
+          essais: essais,
+          indices: indices
+        });
+      }
+    }
+
+    /* ----------------------------------------------------------- Effekte */
+
+    function effetJuste(flavor) {
+      var carte = scene.querySelector('[data-zone="carte"]') || scene.querySelector('.card');
+      var couche = scene.querySelector('[data-zone="confetti"]');
+      if (carte) {
+        carte.classList.remove('fx-rate');
+        void carte.offsetWidth;
+        carte.classList.add('fx-juste');
+      }
+      if (!couche) return;
+      var couleurs = ['#de4f70', '#6cb175', '#9b7fdb', '#e6b23c', '#5f77dd', '#f6a0b4'];
+      var html = '';
+      for (var i = 0; i < 24; i++) {
+        var taille = 7 + Math.floor(Math.random() * 7);
+        html += '<span style="left:' + (Math.random() * 100).toFixed(1) + '%;' +
+          'width:' + taille + 'px;height:' + Math.round(taille * 0.8) + 'px;' +
+          'background:' + couleurs[Math.floor(Math.random() * couleurs.length)] + ';' +
+          'animation-delay:' + Math.floor(Math.random() * 180) + 'ms"></span>';
+      }
+      couche.innerHTML = html;
+      setTimeout(function () { if (couche) couche.innerHTML = ''; }, 1250);
+    }
+
+    function effetRate() {
+      var carte = scene.querySelector('[data-zone="carte"]');
+      if (!carte) return;
+      carte.classList.remove('fx-juste');
+      void carte.offsetWidth;
+      carte.classList.add('fx-rate');
+    }
+
+    /* ---------------------------------------------------------- Klicks */
+
+    function onClick(event) {
+      var cible = event.target.closest('[data-station], [data-choice], [data-vf], [data-role]');
+      if (!cible || !mount.contains(cible)) return;
+
+      if (cible.hasAttribute('data-station')) {
+        var index = parseInt(cible.getAttribute('data-station'), 10);
+        if (!isNaN(index) && stationAccessible(index)) renderStation(index);
+        return;
+      }
+      if (cible.hasAttribute('data-choice')) {
+        repondre(parseInt(cible.getAttribute('data-choice'), 10));
+        return;
+      }
+      if (cible.hasAttribute('data-vf')) {
+        repondre(cible.getAttribute('data-vf'));
+        return;
+      }
+
+      var role = cible.getAttribute('data-role');
+      if (role === 'valider') repondre(M.answers.read(stations[etat.ouverte], scene));
+      else if (role === 'reessayer') reinitialiserStation();
+      else if (role === 'indice') demanderIndice();
+      else if (role === 'plan') renderPlan();
+      else if (role === 'deverrouiller') deverrouillerParProf();
+      else if (role === 'ouvrir') tenterCode();
+      else if (role === 'pause') {
+        etat.enPause = !etat.enPause;
+        if (!etat.enPause) etat.debut = etat.debut; /* Pause hält nur den Countdown an */
+        renderPlan();
+      } else if (role === 'continuer') {
+        etat.sansChrono = true;
+        etat.fini = false;
+        etat.tempsEcoule = false;
+        startTick();
+        renderPlan();
+      } else if (role === 'rejouer') {
+        api.destroy();
+        opts.onReplay();
+      } else if (role === 'quitter') {
+        api.destroy();
+        opts.onQuit();
+      }
+    }
+
+    function onKeydown(event) {
+      if (event.key !== 'Enter' || etat.fini) return;
+      var actif = document.activeElement;
+      if (!actif) return;
+      if (actif.getAttribute('data-role') === 'code') { event.preventDefault(); tenterCode(); }
+      else if (actif.getAttribute('data-role') === 'codeProf') { event.preventDefault(); deverrouillerParProf(); }
+      else if (etat.ouverte !== null && M.answers.needsValidate(stations[etat.ouverte])) {
+        event.preventDefault();
+        repondre(M.answers.read(stations[etat.ouverte], scene));
+      }
+    }
+
+    mount.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeydown);
+
+    api.destroy = function () {
+      stopTick();
+      mount.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKeydown);
+      mount.innerHTML = '';
+    };
+    api.run = run;
+    api.code = codeAttendu;
+
+    renderPlan();
+    startTick();
+    return api;
+  };
+})(window);
+
+  </script>
+  <script>
+/* Beispiel-Quiz, damit beide Apps ohne Datei sofort ausprobiert werden koennen.
+   Es wird als window.MACARON_DEMO bereitgestellt (kein fetch – laeuft per file://).
+   Dieselben Daten liegen als Datei unter exemples/marathon-macaron-demo.json. */
+window.MACARON_DEMO = {
+  "format": "marathon-macaron-quiz",
+  "version": 1,
+  "id": "quiz_demo_macaron",
+  "title": "Marathon Macaron – Tour d'échauffement",
+  "subtitle": "Présent, articles et vocabulaire du quotidien (A1–A2)",
+  "author": "Atelier des Macarons",
+  "settings": {
+    "order": "sequential",
+    "countMode": "all",
+    "count": 8,
+    "countMin": 5,
+    "countMax": 8,
+    "pick": "start",
+    "shuffleOptions": true,
+    "allowHints": true,
+    "hintPenalty": 30,
+    "speedBonus": true,
+    "comboBonus": true,
+    "showExplanations": true,
+    "ignoreAccents": true,
+    "allowStudentSettings": true
+  },
+  "questions": [
+    {
+      "id": "q_demo_1",
+      "type": "mcq",
+      "discipline": "Marathon de macarons",
+      "prompt": "Je ___ au cinéma avec ma sœur.",
+      "options": ["vais", "vas", "va", "allons"],
+      "correctIndex": 0,
+      "hint": "aller : je vais, tu vas, il/elle va, nous allons",
+      "explanation": "Le verbe « aller » au présent : je vais, tu vas, il/elle va, nous allons, vous allez, ils/elles vont.",
+      "answers": [], "correctVF": "vrai", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_2",
+      "type": "vf",
+      "discipline": "Course de baguette",
+      "prompt": "Le mot « la voiture » est masculin.",
+      "correctVF": "faux",
+      "explanation": "« La voiture » est féminin : la voiture, une voiture.",
+      "options": ["", "", "", ""], "correctIndex": 0, "answers": [], "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_3",
+      "type": "text",
+      "discipline": "Slalom de croissant",
+      "prompt": "Comment dit-on « Guten Tag » en français ?",
+      "answers": ["bonjour"],
+      "hint": "On le dit le matin et l'après-midi.",
+      "explanation": "« Bonjour » s'utilise toute la journée, « bonsoir » à partir du soir.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_4",
+      "type": "gap",
+      "discipline": "Relais de la Tour Eiffel",
+      "prompt": "Complète avec le verbe « avoir ».",
+      "gapText": "Nous ___ trois macarons et tu ___ un croissant.",
+      "gaps": ["avons", "as"],
+      "explanation": "avoir : j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "answers": [], "hint": "", "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_5",
+      "type": "mcq",
+      "discipline": "Sprint de camembert",
+      "prompt": "___ pomme est rouge.",
+      "options": ["La", "Le", "Les", "Un"],
+      "correctIndex": 0,
+      "explanation": "« Pomme » est un nom féminin singulier : la pomme, une pomme.",
+      "answers": [], "correctVF": "vrai", "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_6",
+      "type": "gap",
+      "discipline": "Duel de béret",
+      "prompt": "Complète avec « être » et « habiter ».",
+      "gapText": "Elle ___ française et elle ___ à Lyon.",
+      "gaps": ["est", "habite"],
+      "explanation": "être : je suis, tu es, il/elle est… ; habiter : j'habite, tu habites, il/elle habite.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "answers": [], "hint": "", "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_7",
+      "type": "vf",
+      "discipline": "Danse du cancan",
+      "prompt": "« Le petit déjeuner » signifie « das Frühstück ».",
+      "correctVF": "vrai",
+      "explanation": "Oui : le petit déjeuner (matin), le déjeuner (midi), le dîner (soir).",
+      "options": ["", "", "", ""], "correctIndex": 0, "answers": [], "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_8",
+      "type": "text",
+      "discipline": "Rallye du fromage",
+      "prompt": "Traduis en français : « Ich heiße Marie. »",
+      "answers": ["je m'appelle marie"],
+      "hint": "s'appeler : je m'appelle, tu t'appelles…",
+      "explanation": "« Je m'appelle Marie. » – le verbe pronominal « s'appeler ».",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_9",
+      "type": "mcq",
+      "discipline": "Défi du café au lait",
+      "prompt": "« Quatre-vingt-dix », c'est quel nombre ?",
+      "options": ["90", "70", "80", "100"],
+      "correctIndex": 0,
+      "explanation": "quatre-vingt-dix = 4 × 20 + 10 = 90.",
+      "answers": [], "correctVF": "vrai", "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_10",
+      "type": "gap",
+      "discipline": "Course de crêpes",
+      "prompt": "Complète avec « prendre ».",
+      "gapText": "Vous ___ un café ?",
+      "gaps": ["prenez"],
+      "explanation": "prendre : je prends, tu prends, il/elle prend, nous prenons, vous prenez, ils/elles prennent.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "answers": [], "hint": "", "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_11",
+      "type": "mcq",
+      "discipline": "Concours de chocolat chaud",
+      "prompt": "Quelle phrase est correcte ?",
+      "options": ["J'ai faim.", "Je suis faim.", "J'ai de faim.", "Je fais faim."],
+      "correctIndex": 0,
+      "explanation": "En français on utilise « avoir » : avoir faim, avoir soif, avoir chaud.",
+      "answers": [], "correctVF": "vrai", "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_12",
+      "type": "vf",
+      "discipline": "Course des escargots",
+      "prompt": "Pour donner son âge, on dit « je suis 15 ans ».",
+      "correctVF": "faux",
+      "explanation": "On dit « j'ai 15 ans » – avec le verbe « avoir ».",
+      "options": ["", "", "", ""], "correctIndex": 0, "answers": [], "hint": "", "gapText": "", "gaps": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_13",
+      "type": "matching",
+      "discipline": "Triathlon de la pâtisserie",
+      "prompt": "Associe chaque lieu à son activité.",
+      "pairs": [
+        { "left": "la plage", "right": "on nage" },
+        { "left": "la montagne", "right": "on fait du ski" },
+        { "left": "le musée", "right": "on regarde des tableaux" },
+        { "left": "la bibliothèque", "right": "on lit des livres" }
+      ],
+      "explanation": "Chaque lieu a son activité typique – pense aux mots-clés.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "answers": [],
+      "hint": "", "gapText": "", "gaps": [], "items": [], "ignoreAccents": true
+    },
+    {
+      "id": "q_demo_14",
+      "type": "order",
+      "discipline": "Tournoi de la madeleine",
+      "prompt": "Remets la journée de Camille dans le bon ordre.",
+      "items": [
+        "Je me lève.",
+        "Je prends mon petit-déjeuner.",
+        "Je prends le bus.",
+        "J'arrive au collège."
+      ],
+      "hint": "Pense à la logique de la matinée.",
+      "explanation": "D'abord se lever, puis manger, puis partir – et enfin arriver.",
+      "options": ["", "", "", ""], "correctIndex": 0, "correctVF": "vrai", "answers": [],
+      "gapText": "", "gaps": [], "pairs": [], "ignoreAccents": true
+    }
+  ]
+};
+
+  </script>
+  <script>
+/* ==========================================================================
+   Schueler-App – Ablauf: Quiz laden -> Name waehlen -> spielen -> Ergebnis
+   Oberflaeche komplett auf Franzoesisch.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var M = global.Macaron;
+  var CLE_RECORDS = 'macaron.records';
+  var CLE_NOM = 'macaron.nom';
+
+  var App = {
+    quiz: null,
+    player: null,
+    nom: '',
+
+    init: function () {
+      M.theme.init();
+      M.parfum.init();
+      this.brancher();
+      this.nom = M.storage.get(CLE_NOM, '') || this.tirerNom();
+
+      /* Vom Atelier als eine HTML-Datei exportiert: Quiz steckt schon drin. */
+      var eingebettet = global.MACARON_QUIZ_EINGEBETTET
+        ? M.normalizeQuiz(global.MACARON_QUIZ_EINGEBETTET)
+        : null;
+      if (eingebettet) {
+        this.integre = true;
+        document.getElementById('btnAutreQuiz').classList.add('hidden');
+        this.chargerQuiz(eingebettet);
+        return;
+      }
+      this.ecran('charger');
+    },
+
+    /* ---------- Schirme ---------- */
+
+    ecran: function (nom) {
+      ['charger', 'preparer', 'jeu'].forEach(function (cle) {
+        var section = document.querySelector('[data-ecran="' + cle + '"]');
+        if (section) section.classList.toggle('hidden', cle !== nom);
+      });
+      window.scrollTo(0, 0);
+    },
+
+    /* ---------- Ereignisse ---------- */
+
+    brancher: function () {
+      var self = this;
+
+      var btnTheme = document.getElementById('btnTheme');
+      function majTheme() {
+        btnTheme.textContent = M.theme.icon();
+        btnTheme.title = M.theme.titleFr();
+        btnTheme.setAttribute('aria-label', M.theme.titleFr());
+      }
+      btnTheme.addEventListener('click', function () {
+        M.theme.toggle();
+        majTheme();
+      });
+      majTheme();
+
+      document.getElementById('fichierQuiz').addEventListener('change', function (event) {
+        var fichier = event.target.files && event.target.files[0];
+        if (fichier) self.lireFichier(fichier);
+        event.target.value = '';
+      });
+
+      var zone = document.getElementById('zoneDepot');
+      ['dragenter', 'dragover'].forEach(function (type) {
+        zone.addEventListener(type, function (event) {
+          event.preventDefault();
+          zone.classList.add('survol');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (type) {
+        zone.addEventListener(type, function (event) {
+          event.preventDefault();
+          zone.classList.remove('survol');
+        });
+      });
+      zone.addEventListener('drop', function (event) {
+        var fichier = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+        if (fichier) self.lireFichier(fichier);
+      });
+
+      document.getElementById('btnDemo').addEventListener('click', function () {
+        var demo = M.normalizeQuiz(global.MACARON_DEMO);
+        if (demo) self.chargerQuiz(demo);
+        else M.toast('Le quiz de démonstration est introuvable.', 'erreur');
+      });
+
+      document.getElementById('btnTirerNom').addEventListener('click', function () {
+        self.nom = self.tirerNom();
+        self.afficherNom();
+      });
+
+      document.getElementById('champNom').addEventListener('input', function (event) {
+        self.nom = event.target.value;
+        document.getElementById('nomActuel').textContent = self.nom || '…';
+      });
+
+      document.getElementById('btnCommencer').addEventListener('click', function () {
+        self.commencer();
+      });
+
+      document.getElementById('btnAutreQuiz').addEventListener('click', function () {
+        self.quiz = null;
+        self.ecran('charger');
+      });
+
+      document.getElementById('btnAbandonner').addEventListener('click', function () {
+        if (!confirm('Quitter le quiz en cours ?')) return;
+        self.arreterPlayer();
+        self.ecran('preparer');
+      });
+
+      /* Radios der Schueler-Einstellungen aktivieren die passenden Felder */
+      document.getElementById('reglagesEleve').addEventListener('change', function () {
+        self.majChampsNombre();
+      });
+    },
+
+    /* ---------- Quiz laden ---------- */
+
+    lireFichier: function (fichier) {
+      var self = this;
+      M.readQuizFile(fichier, function (quiz) {
+        self.chargerQuiz(quiz);
+      }, function () {
+        M.toast('Ce fichier ne contient pas de quiz valide.', 'erreur');
+      });
+    },
+
+    chargerQuiz: function (quiz) {
+      this.quiz = quiz;
+      var titre = quiz.title || 'Quiz de français';
+      document.getElementById('titreQuiz').textContent = titre;
+      document.getElementById('sousTitreQuiz').textContent = quiz.subtitle || '';
+      document.title = titre + ' – Marathon Macaron';
+      this.afficherModeEtIntro();
+      this.afficherResume();
+      this.afficherNom();
+      this.preparerReglages();
+      this.afficherRecord();
+      this.ecran('preparer');
+      if (!this.integre) M.toast(quiz.questions.length + (this.estEscape() ? ' salles chargées 🔐' : ' questions chargées 🍬'), 'ok');
+    },
+
+    estEscape: function () {
+      return !!this.quiz && this.quiz.mode === 'escape';
+    },
+
+    /* Das Escape-Spiel spricht von „salles", der Marathon von „questions". */
+    afficherModeEtIntro: function () {
+      var escape = this.estEscape();
+      var intro = document.getElementById('introQuiz');
+      var texte = escape ? String(this.quiz.escape.intro || '').trim() : '';
+      intro.textContent = texte;
+      intro.classList.toggle('hidden', !texte);
+
+      document.getElementById('btnCommencer').textContent = escape
+        ? '🔐 Commencer l\u2019évasion'
+        : '🏁 Commencer le marathon';
+      document.getElementById('btnAbandonner').textContent = escape
+        ? 'Quitter l\u2019évasion'
+        : 'Quitter le quiz';
+      document.getElementById('legendeOrdre').textContent = escape
+        ? 'Ordre des salles'
+        : 'Ordre des questions';
+      document.getElementById('legendeNombre').textContent = escape
+        ? 'Nombre de salles'
+        : 'Nombre de questions';
+    },
+
+    /* ---------- Zusammenfassung der Lehrer-Einstellungen ---------- */
+
+    texteNombre: function (settings, total) {
+      var mot = this.estEscape() ? 'salles' : 'questions';
+      if (settings.countMode === 'fixed') {
+        return Math.min(settings.count, total) + ' sur ' + total;
+      }
+      if (settings.countMode === 'range') {
+        var lo = Math.min(settings.countMin, total);
+        var hi = Math.min(settings.countMax, total);
+        if (lo === hi) return lo + ' sur ' + total;
+        return 'entre ' + lo + ' et ' + hi + ' (tirage au sort)';
+      }
+      return 'toutes les ' + total + ' ' + mot;
+    },
+
+    afficherResume: function () {
+      var s = this.quiz.settings;
+      var total = this.quiz.questions.length;
+      var lignes;
+
+      if (this.estEscape()) {
+        var e = this.quiz.escape;
+        lignes = [
+          ['🚪', 'Salles', this.texteNombre(s, total)],
+          ['🔀', 'Ordre', e.lockOrder
+            ? 'les salles s’ouvrent une par une'
+            : 'tu choisis librement'],
+          ['⏱', 'Chrono', e.timeLimitMin ? e.timeLimitMin + ' minutes' : 'sans limite de temps'],
+          ['💡', 'Indices', e.hintCostMin
+            ? 'disponibles (−' + e.hintCostMin + ' min)'
+            : 'disponibles'],
+          ['🔐', 'Coffre', e.finalCodeMode === 'manual'
+            ? 'code annoncé par le professeur'
+            : 'assemble les fragments des salles']
+        ];
+      } else {
+        lignes = [
+          ['🍬', 'Questions', this.texteNombre(s, total)],
+          ['🔀', 'Ordre', s.order === 'random' ? 'au hasard' : 'dans l’ordre du quiz'],
+          ['💡', 'Indices', s.allowHints ? 'disponibles (−' + s.hintPenalty + ' pts)' : 'désactivés'],
+          ['⏱', 'Bonus de rapidité', s.speedBonus ? 'activé' : 'désactivé'],
+          ['🏆', 'Score', s.pointsAtEnd ? 'révélé à la fin du quiz' : 'visible pendant le quiz']
+        ];
+      }
+
+      document.getElementById('resumeQuiz').innerHTML = lignes.map(function (l) {
+        return '<li><span aria-hidden="true">' + l[0] + '</span><b>' + l[1] + ' :</b> ' + M.esc(l[2]) + '</li>';
+      }).join('');
+    },
+
+    /* ---------- Name ---------- */
+
+    tirerNom: function () {
+      var prenom = M.pickOne(M.PRENOMS);
+      /* In etwa der Haelfte der Faelle gibt es einen Macaron-Spitznamen dazu. */
+      return Math.random() < 0.5 ? prenom : prenom + ' ' + M.pickOne(M.SURNOMS);
+    },
+
+    afficherNom: function () {
+      document.getElementById('nomActuel').textContent = this.nom || '…';
+      document.getElementById('champNom').value = this.nom;
+    },
+
+    /* ---------- Einstellungen der Schueler ---------- */
+
+    preparerReglages: function () {
+      var bloc = document.getElementById('reglagesEleve');
+      var s = this.quiz.settings;
+      var total = this.quiz.questions.length;
+
+      bloc.classList.toggle('hidden', !s.allowStudentSettings);
+      if (!s.allowStudentSettings) return;
+
+      document.getElementById('totalQuestions').textContent = String(total);
+
+      var ordre = bloc.querySelector('input[name="ordre"][value="' + s.order + '"]');
+      if (ordre) ordre.checked = true;
+      var nombre = bloc.querySelector('input[name="nombre"][value="' + s.countMode + '"]');
+      if (nombre) nombre.checked = true;
+
+      var exact = document.getElementById('nombreExact');
+      var min = document.getElementById('nombreMin');
+      var max = document.getElementById('nombreMax');
+      [exact, min, max].forEach(function (champ) { champ.max = String(total); });
+      exact.value = String(M.clamp(s.count, 1, total));
+      min.value = String(M.clamp(s.countMin, 1, total));
+      max.value = String(M.clamp(s.countMax, 1, total));
+
+      this.majChampsNombre();
+    },
+
+    majChampsNombre: function () {
+      var bloc = document.getElementById('reglagesEleve');
+      var choisi = bloc.querySelector('input[name="nombre"]:checked');
+      var mode = choisi ? choisi.value : 'all';
+      document.getElementById('nombreExact').disabled = mode !== 'fixed';
+      document.getElementById('nombreMin').disabled = mode !== 'range';
+      document.getElementById('nombreMax').disabled = mode !== 'range';
+    },
+
+    reglagesChoisis: function () {
+      var s = this.quiz.settings;
+      if (!s.allowStudentSettings) return null;
+
+      var bloc = document.getElementById('reglagesEleve');
+      var total = this.quiz.questions.length;
+      var ordre = bloc.querySelector('input[name="ordre"]:checked');
+      var nombre = bloc.querySelector('input[name="nombre"]:checked');
+      var mode = nombre ? nombre.value : 'all';
+
+      var min = M.clamp(document.getElementById('nombreMin').value, 1, total);
+      var max = M.clamp(document.getElementById('nombreMax').value, 1, total);
+      if (max < min) { var tmp = min; min = max; max = tmp; }
+
+      return {
+        order: ordre ? ordre.value : s.order,
+        countMode: mode,
+        count: M.clamp(document.getElementById('nombreExact').value, 1, total),
+        countMin: min,
+        countMax: max
+      };
+    },
+
+    /* ---------- Spiel ---------- */
+
+    arreterPlayer: function () {
+      if (this.player) {
+        this.player.destroy();
+        this.player = null;
+      }
+    },
+
+    commencer: function () {
+      var self = this;
+      if (!this.quiz) return;
+      if (!this.nom.trim()) this.nom = this.tirerNom();
+      M.storage.set(CLE_NOM, this.nom);
+
+      this.arreterPlayer();
+      document.getElementById('btnAbandonner').classList.remove('hidden');
+      this.ecran('jeu');
+
+      var reglages = {
+        mount: document.getElementById('zoneJeu'),
+        quiz: this.quiz,
+        overrides: this.reglagesChoisis(),
+        playerName: this.nom,
+        replayLabel: this.estEscape() ? 'Recommencer' : 'Rejouer',
+        quitLabel: this.integre ? 'Retour au départ' : 'Changer de réglages',
+        onFinish: function (bilan) {
+          document.getElementById('btnAbandonner').classList.add('hidden');
+          self.enregistrerRecord(bilan);
+        },
+        onReplay: function () { self.commencer(); },
+        onQuit: function () {
+          self.player = null;
+          self.afficherRecord();
+          self.ecran('preparer');
+        }
+      };
+
+      this.player = this.estEscape() ? M.createEscape(reglages) : M.createPlayer(reglages);
+    },
+
+    /* ---------- Bestleistung ---------- */
+
+    enregistrerRecord: function (bilan) {
+      var records = M.storage.get(CLE_RECORDS, {}) || {};
+      var ancien = records[this.quiz.id];
+
+      if (bilan.mode === 'escape') {
+        /* Nur geglückte Ausbrüche zählen – und schneller ist besser. */
+        if (!bilan.reussi) { this.afficherRecord(); return; }
+        if (!ancien || !ancien.escape || bilan.timeMs < ancien.timeMs) {
+          records[this.quiz.id] = {
+            escape: true,
+            timeMs: bilan.timeMs,
+            essais: bilan.essais,
+            indices: bilan.indices,
+            nom: this.nom,
+            date: new Date().toISOString()
+          };
+          M.storage.set(CLE_RECORDS, records);
+          if (ancien) M.toast('🏆 Nouveau record de vitesse !', 'ok');
+        }
+        this.afficherRecord();
+        return;
+      }
+
+      if (!ancien || ancien.escape || bilan.score > ancien.score) {
+        records[this.quiz.id] = {
+          score: bilan.score,
+          nom: this.nom,
+          correct: bilan.correct,
+          total: bilan.total,
+          date: new Date().toISOString()
+        };
+        M.storage.set(CLE_RECORDS, records);
+        if (ancien && !ancien.escape) M.toast('🏆 Nouveau record : ' + bilan.score + ' points !', 'ok');
+      }
+      this.afficherRecord();
+    },
+
+    afficherRecord: function () {
+      var champ = document.getElementById('meilleurScore');
+      var records = M.storage.get(CLE_RECORDS, {}) || {};
+      var record = this.quiz ? records[this.quiz.id] : null;
+      if (!record) {
+        champ.classList.add('hidden');
+        return;
+      }
+      champ.classList.remove('hidden');
+      if (record.escape) {
+        var total = Math.round(record.timeMs / 1000);
+        var min = Math.floor(total / 60);
+        var sec = total % 60;
+        champ.textContent = '🏆 Meilleur temps sur cet appareil : ' +
+          (min ? min + ' min ' + (sec < 10 ? '0' : '') + sec + ' s' : sec + ' s') +
+          ' (' + record.nom + ', ' + record.essais + ' essais)';
+      } else {
+        champ.textContent = '🏆 Meilleur score sur cet appareil : ' + record.score +
+          ' points (' + record.nom + ', ' + record.correct + '/' + record.total + ')';
+      }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    App.init();
+  });
+
+  global.AppEleve = App;
+})(window);
+
+  </script>
+</body>
+</html>

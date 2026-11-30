@@ -205,6 +205,7 @@
       speedBonus: true,
       comboBonus: true,
       showExplanations: true,
+      pointsAtEnd: false,         // Punkte erst im Ergebnis zeigen (klassisches Quiz)
       ignoreAccents: true,        // Voreinstellung fuer neue Freitext-Fragen
       allowStudentSettings: false // duerfen Schueler Reihenfolge/Anzahl selbst waehlen?
     };
@@ -311,6 +312,7 @@
         speedBonus: s.speedBonus !== false,
         comboBonus: s.comboBonus !== false,
         showExplanations: s.showExplanations !== false,
+        pointsAtEnd: s.pointsAtEnd === true,
         ignoreAccents: s.ignoreAccents !== false,
         allowStudentSettings: s.allowStudentSettings === true
       },
@@ -708,7 +710,11 @@
   };
 
   M.downloadJson = function (data, filename) {
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    M.downloadText(JSON.stringify(data, null, 2), filename, 'application/json');
+  };
+
+  M.downloadText = function (text, filename, type) {
+    var blob = new Blob([text], { type: (type || 'text/plain') + ';charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;

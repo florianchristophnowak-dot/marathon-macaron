@@ -474,5 +474,46 @@ console.log('Lueckentext');
     M.checkAnswer(q, ['nous mangeons des crêpes', 'x']).correct);
 }
 
+/* ---------- Klassisches Quiz: Punkte am Ende ---------- */
+console.log('Punkte erst am Ende');
+{
+  pruefe('Standard: Punkte waehrend des Spiels', M.defaultSettings().pointsAtEnd === false);
+  const quiz = quizMit(2);
+  quiz.settings.pointsAtEnd = true;
+  const wieder = M.normalizeQuiz(JSON.parse(JSON.stringify(quiz)));
+  pruefe('pointsAtEnd ueberlebt Export und Import', wieder.settings.pointsAtEnd === true);
+  pruefe('pointsAtEnd landet im Durchgang', M.buildRun(wieder).settings.pointsAtEnd === true);
+  const alt = M.normalizeQuiz({ title: 'alt', questions: [{ type: 'vf', prompt: 'x', correctVF: 'vrai' }] });
+  pruefe('alte Dateien ohne Feld: Punkte waehrend des Spiels', alt && alt.settings.pointsAtEnd === false);
+}
+
+/* ---------- Vorlage fuer den HTML-Export ---------- */
+console.log('Vorlage der Schueler-App');
+{
+  const wurzel = path.join(__dirname, '..');
+  const datei = path.join(wurzel, 'assets', 'eleve-vorlage.js');
+  let vorlage = '';
+  try {
+    const kasten = {};
+    new Function('window', fs.readFileSync(datei, 'utf8'))(kasten);
+    vorlage = kasten.MACARON_ELEVE_VORLAGE || '';
+  } catch (e) { vorlage = ''; }
+  pruefe('assets/eleve-vorlage.js ist vorhanden', vorlage.indexOf('</head>') > 0);
+  const quelle = fs.readFileSync(path.join(wurzel, 'eleve.html'), 'utf8');
+  const eingebunden = [...quelle.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)].map(t => t[1]);
+  const veraltet = eingebunden.filter(pfad => {
+    const inhalt = fs.readFileSync(path.join(wurzel, pfad), 'utf8').replace(/<\/script/g, '<\\/script');
+    return vorlage.indexOf(inhalt) < 0;
+  });
+  pruefe('Vorlage ist aktuell (sonst: python3 tools/bundle.py)', !veraltet.length, veraltet.join(', '));
+  pruefe('Vorlage laedt nichts aus assets/', !/(?:href|src)="assets\//.test(vorlage));
+  for (const seite of ['index.html', 'lehrer.html', 'eleve.html']) {
+    let einzel = '';
+    try { einzel = fs.readFileSync(path.join(wurzel, 'einzeldatei', seite), 'utf8'); } catch (e) { einzel = ''; }
+    pruefe('einzeldatei/' + seite + ' laeuft ohne assets/', einzel.length > 1000 &&
+      !/(?:href|src)="assets\//.test(einzel));
+  }
+}
+
 console.log('\n' + ok + ' Prüfungen bestanden, ' + fehler + ' fehlgeschlagen.');
 process.exit(fehler ? 1 : 0);

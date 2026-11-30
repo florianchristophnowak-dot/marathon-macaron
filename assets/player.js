@@ -100,7 +100,8 @@
       } else {
         zoneCompteur.textContent = 'Question ' + (state.index + 1) + ' / ' + run.total;
       }
-      zoneScore.textContent = scoreActuel() + ' pts';
+      /* Klassisches Quiz: Punkte erst im Ergebnis. */
+      zoneScore.textContent = (settings.pointsAtEnd && !state.finished) ? '' : scoreActuel() + ' pts';
     }
 
     /* ---------- Chrono mit Tempo-Bonus ---------- */
@@ -260,7 +261,7 @@
         '<div class="feedback ' + (entry.correct ? 'feedback--juste' : 'feedback--rate') + '">' +
           '<div class="feedback__title">' +
             (entry.correct ? '🍬 ' + M.pickOne(BRAVO) : '🥐 ' + M.pickOne(PRESQUE)) +
-            (entry.correct
+            (entry.correct && !settings.pointsAtEnd
               ? '<span class="feedback__points" title="' + M.esc(detail.join(' · ')) + '">+' + p.total + ' pts</span>'
               : '') +
           '</div>' +
